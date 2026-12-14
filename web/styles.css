@@ -803,3 +803,9 @@ button:disabled { opacity: .45; cursor: not-allowed; filter: saturate(.4); }
 .colour-note { color:var(--ink-muted); font-size:13px !important; margin-bottom:0 !important; }
 a.btn { text-decoration:none; }
 @media (max-width:720px){ .colour-guide ul{grid-template-columns:1fr} .brand-logo{width:40px;height:40px;flex-basis:40px} }
+.funnel-colour-risk { display: inline-flex; gap: 6px; align-items: center; }
+.funnel-risk-num { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; border: 1px solid currentColor; }
+.funnel-colour-chip { padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 800; color: #06121f; }
+.funnel-colour-green { color: #22c55e; } .funnel-colour-green .funnel-colour-chip { background: #22c55e; }
+.funnel-colour-yellow { color: #ffb020; } .funnel-colour-yellow .funnel-colour-chip { background: #ffb020; }
+.funnel-colour-red { color: #f87171; } .funnel-colour-red .funnel-colour-chip { background: #f87171; }

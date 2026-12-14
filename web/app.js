@@ -1166,7 +1166,7 @@ const funnelLines = (arr) => (Array.isArray(arr) ? arr : []).map(funnelText).fil
 function funnelConfidence(v) {
   if (!isNum(v)) return `<span class="funnel-conf"><span class="funnel-conf-num">confidence unknown</span></span>`;
   const n = Math.max(0, Math.min(100, Number(v)));
-  return `<span class="funnel-conf" title="How much evidence was available, 0-100. Not a chance of profit.">
+  return `<span class="funnel-conf" title="Evidence score 0-100: up to 60 for data known plus up to 40 for measured positive signs. Not a chance of profit.">
     <span class="funnel-conf-num mono">${Math.round(n)}/100 evidence</span>
     <span class="funnel-conf-bar" aria-hidden="true"><i style="width:${n}%"></i></span></span>`;
 }
@@ -1251,6 +1251,63 @@ function funnelCheckHtml(c) {
     ${funnelMetricsHtml(c.metrics)}
   </li>`;
 }
+/* Risk score 0-100 beside the colour (owner order 14 Dec 2026). Colour
+   is decided by the gates first, exactly as the Telegram cards: RED =
+   proven hard danger or dead market on the last check, GREEN = every
+   active gate known and passed, YELLOW = everything else still alive.
+   The score only measures weight inside the colour: 15 base (brand-new
+   token) + 8 per failed active gate + 4 per unknown active gate +
+   (100 - evidence score) x 0.15 + 35 for proven hard danger, rounded
+   and fenced per colour (green 0-29, yellow 30-69, red 70-100) so the
+   number never argues with the gates. An open rule index, never a
+   probability of rug or profit. Separate from the historical
+   SAFE/CAUTION/AVOID book. */
+const FUNNEL_RED_PATTERNS = [/pool no longer returned/, /honeypot flagged/,
+  /NSFW flag reported/, /mint authority live/, /freeze authority live/,
+  /\(hard line /, /market not alive:/, /one wallet is .*\(.*trades returned\)/,
+  /largest holder outside/, /no trades in the last 5 minutes/,
+  /liquidity \$[0-9,.]+ under \$100/, /liquidity collapsed/];
+function funnelGateStatuses(last, gates) {
+  const m = (last && last.metrics) || {}, g = gates || {}, out = [];
+  const line = (n, d) => (g[n] && g[n].threshold !== undefined ? g[n].threshold : d);
+  const on = (n) => !g[n] || g[n].enabled !== false;
+  const cmp = (v, ok) => (v === null || v === undefined ? "unknown" : ok ? "pass" : "fail");
+  const num = (k) => (isNum(m[k]) ? Number(m[k]) : null);
+  if (on("minLiquidityUsd")) { const v = num("liquidityUsd"); out.push(cmp(v, (v || 0) >= line("minLiquidityUsd", 5000))); }
+  if (on("maxTop10HolderPct")) { const v = num("top10HolderPct"); out.push(cmp(v, (v === null ? 999 : v) <= line("maxTop10HolderPct", 35))); }
+  if (on("mintAuthorityOff")) out.push(m.mintAuthority === "no" ? "pass" : m.mintAuthority === "yes" ? "fail" : "unknown");
+  if (on("freezeAuthorityOff")) out.push(m.freezeAuthority === "no" ? "pass" : m.freezeAuthority === "yes" ? "fail" : "unknown");
+  if (on("minTokenAgeMinutes")) { const v = isNum(last.ageMinutes) ? Number(last.ageMinutes) : null; out.push(cmp(v, (v || 0) >= line("minTokenAgeMinutes", 10))); }
+  if (on("securityFlags")) { const v = m.isHoneypot;
+    out.push((v === "no" || v === false) && !m.isNsfw ? "pass" : v === "yes" || v === true || m.isNsfw ? "fail" : "unknown"); }
+  if (on("maxDeveloperHoldingPct")) { const v = num("developerHoldingPct"); out.push(cmp(v, (v === null ? 999 : v) <= line("maxDeveloperHoldingPct", 5))); }
+  if (on("minLockedLiquidityPct")) { const v = num("lockedLiquidityPct"); out.push(cmp(v, (v || 0) >= line("minLockedLiquidityPct", 80))); }
+  return out;
+}
+function funnelColourRisk(t) {
+  const checks = (Array.isArray(t.checks) ? [...t.checks] : [])
+    .sort((a, b) => String(a.checkedAt || "").localeCompare(String(b.checkedAt || "")));
+  const last = checks[checks.length - 1];
+  if (!last) return null;
+  const gates = (staged && staged.latestRun && staged.latestRun.gatesUsed) ||
+    (state && state.settings && state.settings.gates) || {};
+  const statuses = funnelGateStatuses(last, gates);
+  const raw = funnelLines(last.reasons || t.reasons).join(" ");
+  const colour = FUNNEL_RED_PATTERNS.some((p) => p.test(raw)) ? "RED"
+    : statuses.length && statuses.every((s) => s === "pass") ? "GREEN" : "YELLOW";
+  let score = 15 + 8 * statuses.filter((s) => s === "fail").length +
+    4 * statuses.filter((s) => s === "unknown").length;
+  if (isNum(last.confidence)) score += (100 - Number(last.confidence)) * 0.15;
+  if (colour === "RED") score += 35;
+  const fence = { GREEN: [0, 29], YELLOW: [30, 69], RED: [70, 100] }[colour];
+  return { colour, risk: Math.max(fence[0], Math.min(fence[1], Math.round(score))) };
+}
+function funnelColourRiskHtml(t) {
+  const r = funnelColourRisk(t);
+  if (!r) return "";
+  return `<span class="funnel-colour-risk funnel-colour-${r.colour.toLowerCase()}"
+    title="Open risk index, higher is riskier: green 0-29, yellow 30-69, red 70-100. Colour comes from the gates first; not a probability of rug or profit."><span class="funnel-risk-num mono">RISK ${r.risk}/100</span><span class="funnel-colour-chip">${r.colour}</span></span>`;
+}
 function funnelTokenHtml(t) {
   const key = [t.runId, t.poolAddress || t.tokenAddress].join("|");
   const open = expandedFunnel.has(key);
@@ -1277,7 +1334,7 @@ function funnelTokenHtml(t) {
           ${rule ? " · now at " + esc(rule.label || rule.id) + " (" + esc(rule.window) + ")" : ""}
           ${t.final ? " · final" : ""}</span>
       </span>
-      <span class="funnel-token-side">${funnelStateChip(t.state)}${funnelConfidence(t.confidence)}</span>
+      <span class="funnel-token-side">${funnelColourRiskHtml(t)}${funnelStateChip(t.state)}${funnelConfidence(t.confidence)}</span>
     </div>
     ${reasons.length ? `<p class="funnel-why">${esc(reasons.slice(0, 2).join(" · "))}${reasons.length > 2 ? " · …" : ""}</p>` : ""}
     ${unknowns.length ? `<p class="funnel-unknown-count">${unknowns.length} thing${unknowns.length === 1 ? "" : "s"} still unknown — open the timeline to see ${unknowns.length === 1 ? "it" : "them"}.</p>` : ""}
