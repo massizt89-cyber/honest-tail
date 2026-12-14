@@ -1,0 +1,34 @@
+{
+  "name": "honest-tail",
+  "version": "0.3.0",
+  "private": true,
+  "type": "module",
+  "description": "Honest Tail \u2014 an autonomous Solana long-tail token radar. Your trenching style. Your gates. Your radar.",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "ping": "node dist/index.js ping",
+    "sol": "node dist/index.js sol",
+    "scan": "node dist/index.js scan",
+    "watch": "node dist/index.js watch",
+    "settings": "node dist/index.js settings",
+    "serve": "node dist/index.js serve",
+    "serve:watch": "node dist/index.js serve --watch",
+    "scoreboard": "node dist/index.js scoreboard",
+    "guard": "node dist/index.js guard",
+    "icons": "node dist/index.js icons",
+    "snapshot": "node dist/index.js snapshot",
+    "telegram:chat-id": "node dist/index.js telegram-chat-id",
+    "telegram:test": "node dist/index.js telegram-test",
+    "demo": "DEMO_READ_ONLY=1 node dist/index.js serve",
+    "second-look": "node dist/index.js second-look",
+    "staged": "node dist/index.js staged",
+    "staged-regrade": "node dist/index.js staged-regrade"
+  },
+  "devDependencies": {
+    "@types/node": "^22.0.0",
+    "typescript": "^5.6.0"
+  }
+}
