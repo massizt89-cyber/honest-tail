@@ -809,3 +809,373 @@ a.btn { text-decoration:none; }
 .funnel-colour-green { color: #22c55e; } .funnel-colour-green .funnel-colour-chip { background: #22c55e; }
 .funnel-colour-yellow { color: #ffb020; } .funnel-colour-yellow .funnel-colour-chip { background: #ffb020; }
 .funnel-colour-red { color: #f87171; } .funnel-colour-red .funnel-colour-chip { background: #f87171; }
+
+/* Compact radar-first layout (owner order 14 Dec 2026 21:43 WIB: a radar
+   website must open on the radar, not on an essay).
+   ui-ux-pro-max: progressive disclosure (filters behind one labelled
+   toggle that names what is on, explanations in Read first), navigation
+   never overloaded or wrapped on a desktop, 44px phone targets, colour
+   never the only signal. taste-skill: the real product UI leads the first
+   screen at true size, plain copy, one system, equal edges. */
+.recorded-strip { display: flex; align-items: center; justify-content: center; gap: 10px;
+  min-height: 32px; padding: 4px 16px; font-size: 12.5px; color: var(--ink-muted);
+  background: rgba(245, 158, 11, 0.10); border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+  white-space: nowrap; overflow: hidden; }
+.recorded-strip strong { color: #fbbf24; font-weight: 700; }
+.rec-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--caution); flex: none; }
+.rec-live { color: var(--radar-bright); font-weight: 600; }
+.rec-read { border: 1px solid var(--radar); background: var(--radar-dim); color: var(--radar-bright);
+  border-radius: 999px; padding: 2px 12px; min-height: 24px; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+.rec-read:hover { background: var(--radar); color: #04150a; }
+.topbar-inner { padding-top: 8px; padding-bottom: 6px; gap: 14px; flex-wrap: nowrap; }
+.brand { gap: 10px; min-width: 0; }
+.brand-logo { width: 36px; height: 36px; flex-basis: 36px; }
+.brand-name { font-size: 18px; }
+.brand-tag { font-size: 12px; margin: 0; white-space: nowrap; }
+.topbar-actions { gap: 10px; flex-wrap: nowrap; margin-left: auto; }
+.topbar-actions .btn { min-height: 40px; padding: 7px 13px; font-size: 13.5px; white-space: nowrap; }
+.live-status { font-size: 12.5px; white-space: nowrap; }
+.main-nav { padding-bottom: 8px; }
+.menu-list { flex-wrap: nowrap; gap: 6px; }
+.menu-list button { min-height: 40px; padding: 6px 14px; gap: 7px; font-size: 14.5px;
+  border-radius: 10px; white-space: nowrap; }
+.menu-list button.nav-read { border-color: rgba(34, 197, 94, 0.55); color: var(--radar-bright); }
+.menu-list button.nav-read.is-active { color: #04150a; }
+main.wrap { padding-top: 14px; }
+.feed-panel { padding: 16px 20px 20px; }
+.radar-head { align-items: center; margin-bottom: 12px; gap: 14px; flex-wrap: nowrap; }
+.radar-head h1 { font-size: 22px; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.radar-head-sub { font-family: var(--font-ui); font-size: 13.5px; font-weight: 500; color: var(--ink-muted); margin-left: 8px; }
+.radar-head .sweep-meta { padding: 6px 12px; font-size: 12.5px; margin-left: auto; }
+.radar { width: 150px; max-width: 150px; }
+.radar-top { grid-template-columns: 360px minmax(0, 1fr); gap: 18px; }
+.radar-note { font-size: 12px; }
+.inline-go { border: 0; background: none; padding: 0; color: var(--radar-bright);
+  font-size: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; }
+/* Filters folded behind one toggle on every width; trenching presets stay
+   visible on a desktop so the judge path is one click, not a hunt. */
+.filter-panel { padding: 6px 14px 12px; }
+.filter-toggle { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px;
+  padding: 4px 2px; border: 0; background: transparent; color: var(--ink);
+  font-size: 14.5px; font-weight: 700; cursor: pointer; text-align: left; }
+.filter-summary { color: var(--radar-bright); font-size: 11.5px; font-weight: 500; min-width: 0; }
+.filter-groups { display: none; padding: 8px 0 4px; }
+.filter-groups.is-open { display: grid; }
+.filter-panel .trench { margin-top: 6px; padding-top: 9px; }
+.read-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+.read-card { border: 1px solid var(--card-border); background: var(--bg-raise); border-radius: 12px; padding: 16px 18px; min-width: 0; }
+.read-card h3 { margin: 0 0 8px; font-size: 16px; }
+.read-card p { margin: 0 0 10px; color: var(--ink-muted); font-size: 14px; line-height: 1.6; }
+.read-card p:last-child { margin-bottom: 0; }
+.read-card a { color: var(--radar-bright); }
+.read-wide { grid-column: 1 / -1; }
+.read-colours { list-style: none; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px; padding: 0; margin: 0 0 12px; }
+.read-colours li { color: var(--ink-muted); font-size: 13.5px; line-height: 1.55; }
+.read-colours .dot { margin-right: 7px; }
+@media (max-width: 1100px) { .brand-tag { display: none; } .live-status { display: none; } }
+@media (max-width: 820px) {
+  .menu-list { flex-wrap: nowrap; }
+  .menu-list button { min-height: 52px; }
+  .recorded-strip { justify-content: flex-start; font-size: 11.5px; gap: 7px; padding: 4px 12px; }
+  .rec-live { display: none; }
+  .read-grid, .read-colours { grid-template-columns: minmax(0, 1fr); }
+  .radar-head { flex-wrap: wrap; }
+  .radar-head h1 { white-space: normal; }
+  .radar-head .sweep-meta { margin-left: 0; }
+  .feed-panel { padding: 14px; }
+  .radar { width: 128px; max-width: 128px; }
+}
+@media (max-width: 720px) {
+  .filter-panel { padding: 0; }
+  .filter-toggle { min-height: 50px; padding: 8px 14px; }
+  .filter-groups { padding: 4px 14px 14px; }
+}
+@media (max-width: 1020px) { .radar-top { grid-template-columns: minmax(0, 1fr); } }
+
+@media (max-width: 820px) {
+  .radar-head-sub { display: none; }
+  .radar-head .sweep-meta { font-size: 11.5px; padding: 5px 9px; }
+  .table-hint { font-size: 11.5px; }
+}
+
+/* Trenching desk, tokens first (owner order 14 Dec 2026 21:47 WIB, after
+   riset-dexscreener-fomo-11des: their lesson is tokens first, a dense
+   sortable table, filters above it, risk beside the decision — not their
+   assets or exact layout). Our difference stays on every row: open gates,
+   the verdict and its top risk. Bars carry real recorded values only. */
+.wrap { max-width: 1420px; }
+.feed-panel { padding: 14px 18px 18px; }
+.radar-head { margin-bottom: 8px; }
+.scale-strip { display: flex; align-items: center; gap: 18px; flex-wrap: wrap;
+  padding: 8px 14px; margin-bottom: 10px; border: 1px solid var(--card-border);
+  border-radius: 10px; background: linear-gradient(90deg, rgba(34,197,94,.10), var(--bg-raise) 55%);
+  font-size: 12.5px; color: var(--ink-muted); }
+.scale-book { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--ink-faint); }
+.scale-stat strong { font-size: 19px; color: var(--ink); font-weight: 700; margin-right: 3px; }
+.scale-safe strong { color: var(--radar-bright); }
+.scale-sep { width: 1px; align-self: stretch; background: var(--card-border); }
+.scale-note { margin-left: auto; color: var(--radar-bright); font-weight: 600; font-size: 12px; }
+.feed-layout { gap: 10px; }
+.filter-panel { padding: 5px 12px; }
+.filter-bar { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.filter-bar .filter-toggle { width: auto; min-height: 38px; padding: 4px 6px; flex: none; }
+.filter-bar .menu-caret { margin-left: 2px; }
+.filter-bar .trench-presets { display: flex; gap: 6px; flex-wrap: wrap; }
+.filter-bar .trench-count { margin: 0 0 0 auto; font-size: 11.5px; color: var(--ink-muted); }
+.filter-panel .trench { margin-top: 0; padding-top: 0; border-top: 0; }
+.filter-panel .trench:has(.trench-fields[hidden]) { display: none; }
+.filter-panel .trench-fields { margin: 10px 0 8px; }
+.radar-home .radar { width: 190px; max-width: 190px; }
+.radar-home .radar-box { gap: 22px; }
+
+/* Dense token table: one tight row per real token, logo first. */
+.radar-table { min-width: 1240px; font-size: 13px; }
+.sort-btn { min-height: 38px; padding: 6px 10px; flex-direction: row; align-items: baseline; gap: 6px; }
+.sort-btn small { font-size: 10px; }
+.radar-table td { padding: 7px 10px; line-height: 1.32; }
+.radar-row:hover, .radar-row.is-open { background: rgba(34,197,94,.07); }
+.token-cell { align-items: center; gap: 9px; }
+.token-icon { flex: 0 0 38px; width: 38px; height: 38px; margin-top: 0; }
+.token-line { display: flex; align-items: baseline; gap: 7px; min-width: 0; }
+.cell-token .token-symbol { font-size: 15.5px; font-weight: 800; white-space: nowrap; }
+.cell-token .token-name { display: inline; font-size: 12px; color: var(--ink-muted);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.token-text { min-width: 0; flex: 1; }
+.cell-token .cell-sub { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; margin-top: 3px; }
+.cell-sub { margin-top: 2px; font-size: 11px; }
+.expand-btn { width: 24px; height: 24px; margin-right: 0; flex: none; }
+.star-btn { flex: none; }
+.mini-bar { display: block; height: 4px; margin: 3px 0 1px; border-radius: 2px;
+  background: rgba(30,41,59,.9); overflow: hidden; }
+.mini-bar i { display: block; height: 100%; border-radius: 2px; }
+.bar-liq i { background: var(--radar); }
+.bar-vol i { background: var(--info); }
+.price-change { font-family: var(--font-mono); font-weight: 700; font-size: 12px; }
+.change-up { color: var(--radar-bright); } .change-down { color: #f87171; }
+.radar-table .num strong { font-size: 14.5px; }
+.cell-verdict .stamp { font-size: 11px; padding: 2px 8px; }
+.second-look-tag { margin-left: 7px; font-size: 10.5px; color: var(--ink-faint); }
+.risk-label { margin-top: 3px; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.activity-chip { margin-top: 0; }
+
+/* Funnel: tokens first, risk loud, proof underneath. */
+.funnel-warning-line { margin: 0 0 12px; padding: 8px 14px; border: 1px solid rgba(245,158,11,.5);
+  background: var(--caution-dim); border-radius: 10px; font-size: 13px; color: var(--ink); }
+.funnel-group { margin-bottom: 18px; }
+.funnel-group > h3 { margin: 4px 0 2px; }
+.funnel-group .detail-note { margin: 0 0 10px; }
+.funnel-token { padding: 11px 14px; margin-bottom: 9px; }
+.funnel-risk-num { font-size: 14px; padding: 4px 12px; font-weight: 800; }
+.funnel-colour-chip { font-size: 13px; padding: 4px 12px; }
+@media (min-width: 1080px) {
+  .funnel-group { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; align-items: start; }
+  .funnel-group > h3, .funnel-group > .detail-note { grid-column: 1 / -1; }
+  .funnel-token { margin-bottom: 0; }
+  .funnel-token.is-open { grid-column: 1 / -1; }
+}
+@media (max-width: 820px) {
+  .scale-strip { gap: 10px 14px; padding: 7px 11px; }
+  .scale-stat strong { font-size: 16px; }
+  .scale-note { display: none; }
+  .filter-bar .trench-count { margin-left: 0; }
+  .radar-table { min-width: 1180px; }
+}
+
+/* Owner's split (14 Dec 2026 21:50 WIB): menu on top, token list left
+   about 70%, radar scope right about 30% and sticky while the list
+   scrolls. Rows and blips select each other for real. */
+.feed-layout { display: grid; grid-template-columns: minmax(0, 1fr) 384px; gap: 16px; align-items: start; }
+.feed-main { min-width: 0; display: grid; gap: 10px; }
+.radar-rail { position: sticky; top: 118px; display: grid; gap: 10px; min-width: 0; }
+.radar-rail .radar-box { display: block; }
+.radar-rail .radar { width: 100%; max-width: 384px; margin: 0 auto; }
+.rail-counts { margin: 0; text-align: center; font-size: 12px; color: var(--ink-muted); }
+.rail-counts .dot { margin: 0 3px 0 10px; }
+.rail-inview { color: var(--ink-faint); }
+.rail-note { margin: 0; font-size: 11px; color: var(--ink-faint); text-align: center; line-height: 1.5; }
+.radar-rail .scale-strip { margin: 0; gap: 8px 16px; padding: 10px 14px; }
+.radar-rail .scale-note { display: none; }
+.radar-rail .scale-sep { display: none; }
+.blip { border: 0; padding: 0; cursor: pointer; width: 11px; height: 11px; }
+.blip:hover { outline: 2px solid var(--ink); outline-offset: 1px; }
+.blip.is-selected { width: 16px; height: 16px; outline: 2px solid #fff; outline-offset: 2px; z-index: 3; }
+.radar-row.is-selected { background: rgba(34,197,94,.10); box-shadow: inset 3px 0 0 var(--radar); }
+.selected-card { border: 1px solid var(--card-border); background: var(--bg-raise); border-radius: 12px; padding: 13px 15px; }
+.sel-head { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.sel-head .token-symbol { font-size: 16px; font-weight: 800; }
+.sel-head .stamp { margin-left: auto; flex: none; }
+.sel-risk { margin: 8px 0 10px; color: var(--caution); font-size: 13px; font-weight: 600; }
+.sel-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 9px 10px; margin-bottom: 10px; }
+.sel-cell small { display: block; font-size: 9.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--ink-faint); }
+.sel-cell strong { font-size: 13.5px; }
+.sel-open { margin-top: 4px; }
+.radar-table { min-width: 0; width: 100%; }
+.radar-table .cell-sub { white-space: nowrap; }
+.sort-btn { white-space: nowrap; min-height: 36px; }
+.filter-bar { gap: 10px; }
+.filter-bar .filter-summary { display: none; }
+@media (min-width: 1500px) { .filter-bar .filter-summary { display: inline; } }
+@media (max-width: 1080px) {
+  .feed-layout { grid-template-columns: minmax(0, 1fr); }
+  .radar-rail { position: static; max-width: 430px; margin: 6px auto 0; width: 100%; }
+  .radar-table { min-width: 860px; }
+}
+
+.radar-rail .scale-strip { display: grid; gap: 7px; }
+.scale-row { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+.scale-row .scale-book { width: 100%; }
+.radar-rail .radar { max-width: 340px; }
+[data-view="funnel"] { padding: 16px 20px 20px; }
+[data-view="funnel"] .panel-head { margin-bottom: 10px; align-items: center; }
+[data-view="funnel"] .panel-sub { max-width: none; font-size: 13.5px; }
+[data-view="funnel"] h2 { font-size: 22px; margin-bottom: 3px; }
+
+/* Phone token cards (14 Dec 2026): the desktop table must never hide the
+   decision in a sideways scroll. The same real row becomes one compact
+   card — logo, name and stage, liquidity, 1h volume and change, age,
+   verdict and top risk — with the rest in the tap-open detail. The radar
+   rail follows the list on a phone. */
+@media (max-width: 720px) {
+  .wrap { padding-left: 12px; padding-right: 12px; }
+  main.wrap { padding-top: 8px; }
+  .topbar-inner { padding-top: 6px; padding-bottom: 4px; }
+  .main-nav { padding-bottom: 6px; }
+  .menu-toggle { min-height: 42px; }
+  .feed-panel { padding: 10px; }
+  .radar-head { flex-wrap: nowrap; gap: 8px; margin-bottom: 7px; }
+  .radar-head h1 { font-size: 20px; flex: none; }
+  .radar-head .sweep-meta { margin-left: auto; padding: 5px 8px; font-size: 10.5px;
+    line-height: 1.35; white-space: normal; text-align: right; }
+  .feed-main { gap: 8px; }
+  .filter-panel { padding: 5px 8px 7px; }
+  .filter-bar { display: grid; grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas: "toggle count" "presets presets"; gap: 4px 8px; }
+  .filter-bar .filter-toggle { grid-area: toggle; min-height: 34px; padding: 2px 4px; }
+  .filter-bar .trench-presets { grid-area: presets; flex-wrap: nowrap; gap: 5px; }
+  .filter-panel .trench-presets .stage-pill { min-height: 38px; padding: 5px 7px;
+    font-size: 11.5px; justify-content: center; }
+  .filter-bar .trench-count { grid-area: count; margin: 0; align-self: center;
+    text-align: right; font-size: 11px; }
+  .filter-groups { padding: 6px 2px 8px; }
+
+  .radar-scroll { overflow: visible; }
+  .radar-table { display: block; min-width: 0; width: 100%; }
+  .radar-table colgroup, .radar-table thead { display: none; }
+  .radar-table tbody { display: grid; gap: 7px; }
+  .radar-table .radar-row { display: grid; min-width: 0;
+    grid-template-columns: 96px minmax(0, 1fr) 58px;
+    grid-template-areas: "token token token" "liquidity volume age" "verdict verdict verdict";
+    gap: 2px 8px; padding: 6px 10px 7px; cursor: pointer;
+    border: 1px solid var(--card-border); border-radius: 12px; background: var(--bg-raise); }
+  .radar-table .radar-row td { display: block; min-width: 0; padding: 0; border: 0; }
+  .radar-table .cell-token { grid-area: token; }
+  .radar-table .cell-age { grid-area: age; text-align: right; color: var(--ink-muted);
+    font-size: 11.5px; align-self: center; }
+  .radar-table .cell-liquidity { grid-area: liquidity; align-self: center; }
+  .radar-table .cell-volume { grid-area: volume; align-self: center; }
+  .radar-table .radar-row td.cell-fdv, .radar-table .radar-row td.cell-traders { display: none; }
+  .radar-table .cell-verdict { grid-area: verdict; display: flex; align-items: center;
+    gap: 8px; min-width: 0; }
+  .radar-row .expand-btn { display: none; } /* the whole card opens the detail */
+  .radar-row .token-cell { gap: 8px; }
+  .radar-row .token-icon { flex-basis: 38px; width: 38px; height: 38px; }
+  .radar-row .star-btn { width: 40px; height: 40px; flex-basis: 40px; }
+  .radar-row .cell-token .cell-sub { margin-top: 1px; }
+  .radar-row .cell-liquidity, .radar-row .cell-volume, .radar-row .cell-age { line-height: 1.2; }
+  .radar-row .cell-token .token-symbol { font-size: 15px; }
+  .radar-row .mini-bar, .radar-row .cell-liquidity .cell-sub,
+  .radar-row .second-look-tag { display: none; }
+  .cell-liquidity::before, .cell-volume::before { color: var(--ink-faint);
+    font-size: 9.5px; font-weight: 700; letter-spacing: .04em; }
+  .cell-liquidity::before { content: "LIQ "; }
+  .cell-volume::before { content: "VOL 1H "; }
+  .radar-table .cell-volume .cell-sub { display: inline; margin: 0 0 0 6px; }
+  .radar-row .cell-verdict .stamp { flex: none; }
+  .radar-row .risk-label { display: inline; min-width: 0; margin: 0;
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .radar-row .preview-chip { flex: none; }
+  .radar-table .detail-row { display: block; min-width: 0; }
+  .radar-table .detail-row td { display: block; min-width: 0; padding: 10px;
+    border: 1px solid var(--card-border); border-radius: 12px; }
+}
+
+/* The owner's split, corrected (14 Dec 2026 21:50, rebuke 22:08-22:21):
+   menu on top, and the whole field below it is always two screens on a
+   desktop — chosen menu left about 70%, animated radar right about 30%
+   and sticky — in every menu, not Radar alone. */
+.app-split { padding-top: 14px; display: grid; gap: 16px; align-items: start;
+  grid-template-columns: minmax(0, 7fr) minmax(320px, 3fr); }
+.content-main { min-width: 0; grid-column: 1; grid-row: 1; }
+.app-split > .radar-rail { grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 118px;
+  padding: 14px; border: 1px solid var(--card-border); border-radius: var(--radius);
+  background: linear-gradient(180deg, rgba(14,22,38,.94), rgba(11,17,32,.96));
+  box-shadow: 0 18px 44px rgba(0,0,0,.35); }
+.app-split > .footer { grid-column: 1; grid-row: 2; min-width: 0; }
+.feed-layout { display: block; }
+.rail-title { margin: 0; text-align: center; font-size: 11px; font-weight: 800;
+  letter-spacing: .07em; text-transform: uppercase; color: var(--radar-bright); }
+.blip-green { background: var(--radar-bright); box-shadow: 0 0 12px var(--radar); }
+.blip-yellow { background: #ffb020; box-shadow: 0 0 10px rgba(255,176,32,.7); }
+.blip-red { background: #f87171; box-shadow: 0 0 10px rgba(248,113,113,.7); }
+.funnel-token.is-selected { border-color: var(--radar); box-shadow: inset 3px 0 0 var(--radar); }
+.sel-why { margin: 0 0 10px; color: var(--ink-muted); font-size: 12.5px; line-height: 1.5; overflow-wrap: anywhere; }
+.score-sub { display: block; margin-top: 6px; color: var(--ink-faint); font-size: 11px; }
+
+@media (min-width: 1081px) {
+  .content-main .panel { padding: 18px 20px 20px; margin-bottom: 16px; min-width: 0; }
+  .content-main .feed-panel { padding: 14px 18px 18px; }
+  .content-main .panel-head { gap: 14px; margin-bottom: 14px; }
+  .content-main .panel-sub, .content-main .intro-line { max-width: none; }
+  .content-main .proof-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .content-main .funnel-stages { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .content-main .funnel-stage:not(:last-child)::after { display: none; }
+  .content-main .funnel-token-head { flex-wrap: wrap; }
+  .content-main .funnel-token-side { flex: 1 1 100%; flex-direction: row; align-items: center;
+    justify-content: space-between; flex-wrap: wrap; margin-left: 0; }
+  .content-main .settings-grid { grid-template-columns: minmax(0, 4fr) minmax(0, 6fr); gap: 22px; }
+  .content-main .gate-row { gap: 5px 10px; padding: 11px 12px; }
+  .content-main .gate-threshold { gap: 7px; }
+  .content-main .gate-threshold input[type="range"] { width: 96px; }
+  .content-main .gate-value { min-width: 66px; font-size: 13.5px; }
+  .content-main .score-hero { gap: 24px; }
+  .content-main .score-number { font-size: 76px; }
+  .content-main .score-breakdown { flex: 1; }
+  .content-main .break-card { flex: 1; min-width: 0; padding: 12px 14px; }
+  .content-main .table-scroll { overflow-x: visible; }
+  .content-main .radar-table { table-layout: fixed; }
+  .content-main .score-table { min-width: 0; width: 100%; table-layout: fixed; font-size: 12.5px; }
+  .content-main .score-table th:nth-child(1) { width: 19%; }
+  .content-main .score-table th:nth-child(2) { width: 16%; }
+  .content-main .score-table th:nth-child(3) { width: 24%; }
+  .content-main .score-table th:nth-child(4) { width: 11%; }
+  .content-main .score-table th:nth-child(5) { width: 17%; }
+  .content-main .score-table th:nth-child(6) { width: 13%; }
+  .content-main .score-table th, .content-main .score-table td { padding: 9px 10px; overflow-wrap: anywhere; }
+  .content-main .score-table .num { white-space: normal; }
+  .content-main .liq-bars { min-width: 0; }
+  .content-main .read-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .content-main .read-colours { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .content-main .filter-groups.is-open { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+@media (max-width: 1350px) and (min-width: 1081px) {
+  .radar-table { font-size: 12px; }
+  .radar-table td { padding: 6px 7px; }
+  .sort-btn { padding: 5px 7px; }
+  .content-main .settings-grid { grid-template-columns: minmax(0, 1fr); }
+  .content-main .read-colours { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 1080px) {
+  .app-split { grid-template-columns: minmax(0, 1fr); }
+  .content-main, .app-split > .radar-rail, .app-split > .footer { grid-column: 1; grid-row: auto; }
+  .app-split > .radar-rail { position: static; max-width: 430px; width: 100%; margin: 0 auto; }
+}
+@media (max-width: 720px) {
+  .app-split { padding-top: 8px; gap: 12px; }
+  .content-main .panel { margin-bottom: 12px; }
+  .content-main .score-table { min-width: 680px; }
+}
+@media (min-width: 1081px) {
+  .content-main .panel-head > div:first-child { flex: 1 1 0; min-width: 0; }
+  .content-main .panel-head > .btn, .content-main .preset-box { flex: none; }
+}

@@ -66,6 +66,7 @@ let sortKey = null;        // null = newest judged first, as the ledger returns 
 let sortDir = 1;
 const expandedPools = new Set();
 let knownPools = new Set();
+let selectedPool = null, blipRows = [], currentView = "radar", selectedFunnelKey = null;
 /* Watchlist + hidden tokens (11 Dec 2026): this browser only, no account.
    Keyed by POOL address, not token address — a row and its verdict are
    about one pool, and the same token launching a new pool later should
@@ -207,17 +208,10 @@ const COLUMNS = [
     value: (e) => isNum(e.metrics.fdvUsd) ? Number(e.metrics.fdvUsd) : null },
   { key: "volume", label: "Volume 1h", sub: "price 1h", dir: -1,
     value: (e) => isNum(e.metrics.volumeH1Usd) ? Number(e.metrics.volumeH1Usd) : null },
-  { key: "txns", label: "Buys / Sells", sub: "1h", dir: -1,
-    value: (e) => isNum(e.metrics.buysH1) && isNum(e.metrics.sellsH1)
-      ? Number(e.metrics.buysH1) + Number(e.metrics.sellsH1) : null },
   { key: "traders", label: "Traders 1h", sub: "unique · activity", dir: -1,
     value: (e) => isNum(e.metrics.uniqueTradersH1) ? Number(e.metrics.uniqueTradersH1) : null },
-  { key: "holders", label: "Holders", sub: "then", dir: -1,
-    value: (e) => isNum(e.metrics.holderCount) ? Number(e.metrics.holderCount) : null },
   { key: "verdict", label: "Verdict", sub: "top risk", dir: 1,
     value: (e) => VERDICT_RANK[e.verdict] ?? null },
-  { key: "confidence", label: "Confidence", sub: "gates known", dir: -1,
-    value: (e) => { const c = confidenceObj(e); return c.active ? c.known / c.active : null; } },
 ];
 
 /* Trenching VIEW filters (12 Dec 2026, from publicly shown trenching
@@ -266,9 +260,8 @@ function renderTrench(rows) {
   const unknownRows = state.feed.filter((e) => { const c = trenchChecks(e);
     return !c.some((x) => x.result === "fail") && c.some((x) => x.result === "unknown"); }).length;
   el.textContent = active
-    ? `${state.feed.filter(trenchPass).length} of ${state.feed.length} feed tokens pass the view filters · ` +
-      `${unknownRows} unknown for an active filter (${trench.hideUnknown ? "hidden" : "shown, never zero"}) · table shows ${rows.length}`
-    : `${state.feed.length} feed tokens · no view filter on · table shows ${rows.length}`;
+    ? `${rows.length} shown · ${unknownRows} unknown ${trench.hideUnknown ? "hidden" : "kept"}`
+    : `${rows.length} tokens`;
   document.querySelectorAll("[data-trench-preset]").forEach((b) => {
     const on = b.dataset.trenchPreset === trench.preset;
     b.classList.toggle("is-active", on); b.setAttribute("aria-pressed", String(on));
@@ -351,8 +344,8 @@ function stageChip(e) {
   const kind = stageOf(e);
   if (kind === "unknown") return `<span class="stage-chip stage-unknown">stage unknown</span>`;
   const grad = e.stage && isNum(e.stage.graduationPct)
-    ? ` · ${Number(e.stage.graduationPct).toFixed(1)}% to grad.` : "";
-  return `<span class="stage-chip stage-${kind}">${STAGE_LABELS[kind]}${grad}</span>`;
+    ? ` ${Number(e.stage.graduationPct).toFixed(1)}%` : "";
+  return `<span class="stage-chip stage-${kind}" title="${STAGE_LABELS[kind]}${grad ? " —" + grad + " to graduation" : ""}">${STAGE_LABELS[kind]}${grad}</span>`;
 }
 function activityChip(e) {
   if (!e.activity) return `<span class="cell-sub">not recorded</span>`;
@@ -731,10 +724,15 @@ function renderFeed(animateNew) {
       const on = sortKey === c.key;
       return `<th aria-sort="${on ? (sortDir === 1 ? "ascending" : "descending") : "none"}">
         <button type="button" class="sort-btn${on ? " is-active" : ""}" data-sort="${c.key}"
-          title="Sort by ${esc(c.label)} — not reported always stays at the bottom">
-          <span>${c.label} <span class="sort-arrow" aria-hidden="true">${on ? (sortDir === 1 ? "▲" : "▼") : "↕"}</span></span>
-          <small>${c.sub}</small></button></th>`;
+          title="Sort by ${esc(c.label)} (${esc(c.sub)}) — not reported always stays at the bottom">
+          <span>${c.label} <span class="sort-arrow" aria-hidden="true">${on ? (sortDir === 1 ? "▲" : "▼") : "↕"}</span></span></button></th>`;
     }).join("");
+    const maxOf = (k) => Math.max(0, ...rows.map((e) => isNum(e.metrics[k]) ? Number(e.metrics[k]) : 0));
+    const maxLiq = maxOf("liquidityUsd"), maxVol = maxOf("volumeH1Usd");
+    /* Real-value bars only: log scale against the largest in this view,
+       printed in the title. No price line, no invented motion. */
+    const bar = (v, max, cls) => isNum(v) && Number(v) > 0 && max > 1
+      ? `<span class="mini-bar ${cls}" title="Bar: log scale, this recorded value against the largest in this view"><i style="width:${Math.max(3, Math.log10(1 + Number(v)) / Math.log10(1 + max) * 100).toFixed(1)}%"></i></span>` : "";
     const body = rows.map((e) => {
       const m = e.metrics;
       const preview = draft ? previewVerdict(e, draft) : e.verdict;
@@ -752,40 +750,28 @@ function renderFeed(animateNew) {
             title="Watchlist (this browser only)">${watchlist.has(e.poolAddress) ? "★" : "☆"}</button>
           ${tokenIconHtml(e)}
           <span class="token-text">
-            <span class="token-symbol">${esc(e.symbol)}</span>
-            <span class="token-name">${esc(e.name)}</span>
-            <span class="token-addr-short mono" title="Token address ${esc(e.tokenAddress)}">${esc(shortAddr(e.tokenAddress))}</span>
-            <span class="cell-sub">${stageChip(e)} <span class="mono">${esc(e.dex)}</span>${hiddenPools.has(e.poolAddress) ? ' <span class="hidden-chip">hidden</span>' : ""}</span>
+            <span class="token-line"><span class="token-symbol">${esc(e.symbol)}</span><span class="token-name">${esc(e.name)}</span></span>
+            <span class="cell-sub">${stageChip(e)}${hiddenPools.has(e.poolAddress) ? ' <span class="hidden-chip">hidden</span>' : ""}</span>
           </span>
         </div></td>
-        <td class="num"><span data-age="${esc(e.poolCreatedAt)}">${ageShort(e.poolCreatedAt)}</span>
-          <span class="cell-sub">judged ${ageShort(e.ts)} ago</span></td>
-        <td class="num"><strong>${compactUsd(m.liquidityUsd)}</strong>
+        <td class="num cell-age" title="Judged ${ageShort(e.ts)} ago"><span data-age="${esc(e.poolCreatedAt)}">${ageShort(e.poolCreatedAt)}</span></td>
+        <td class="num cell-liquidity"><strong>${compactUsd(m.liquidityUsd)}</strong>${bar(m.liquidityUsd, maxLiq, "bar-liq")}
           <span class="cell-sub">${isNum(m.lockedLiquidityPct)
             ? Number(m.lockedLiquidityPct).toFixed(1) + "% locked" : "locked unknown"}</span></td>
-        <td class="num"><strong>${compactUsd(m.fdvUsd)}</strong>
+        <td class="num cell-fdv"><strong>${compactUsd(m.fdvUsd)}</strong>
           <span class="cell-sub">MC ${compactUsd(m.marketCapUsd)}</span></td>
-        <td class="num"><strong>${compactUsd(m.volumeH1Usd)}</strong>
-          <span class="cell-sub ${change > 0 ? "change-up" : change < 0 ? "change-down" : ""}">${isNum(change) ? pct(change) : "—"}</span></td>
-        <td class="num"><span class="change-up">${dash(m.buysH1)}</span> / <span class="change-down">${dash(m.sellsH1)}</span>
-          <span class="cell-sub">24h ${dash(m.buysH24)} / ${dash(m.sellsH24)}</span></td>
-        <td class="num"><strong>${dash(m.uniqueTradersH1)}</strong>
-          <span class="cell-sub">${dash(m.buyersH1)} buyers / ${dash(m.sellersH1)} sellers</span>
-          ${activityChip(e)}</td>
-        <td class="num">${dash(m.holderCount)}</td>
-        <td class="cell-verdict"><span class="stamp stamp-${e.verdict.toLowerCase()}">${e.verdict}</span>
-          <span class="risk-label">${esc(e.riskLabel || "risk label not recorded")}</span>
-          ${e.secondLook ? `<span class="cell-sub" data-row-second-look>2nd look: ${esc(e.secondLook.result || "pool gone")}</span>` : ""}
+        <td class="num cell-volume"><strong>${compactUsd(m.volumeH1Usd)}</strong>${bar(m.volumeH1Usd, maxVol, "bar-vol")}
+          <span class="cell-sub price-change ${change > 0 ? "change-up" : change < 0 ? "change-down" : ""}">${isNum(change) ? pct(change) : "—"}</span></td>
+        <td class="num cell-traders"><strong>${dash(m.uniqueTradersH1)}</strong> ${activityChip(e)}
+          <span class="cell-sub">${dash(m.buyersH1)} buy / ${dash(m.sellersH1)} sell</span></td>
+        <td class="cell-verdict"><span class="stamp stamp-${e.verdict.toLowerCase()}">${e.verdict}</span>${e.secondLook ? `<span class="second-look-tag mono" data-row-second-look title="Mature second look, same gates at least 15 minutes later">2nd ${esc(e.secondLook.result || "pool gone")}</span>` : ""}
+          <span class="risk-label" title="${esc(e.riskLabel || "risk label not recorded")}">${esc(e.riskLabel || "risk label not recorded")}</span>
           ${preview !== e.verdict ? `<span class="preview-chip">preview, today’s rules: ${preview}</span>` : ""}</td>
-        <td class="num"><span class="confidence">${esc(c.label)}</span>
-          <span class="cell-sub">${c.known}/${c.active} gates</span></td>
       </tr>${open ? `<tr class="detail-row" data-detail="${esc(e.poolAddress)}"><td colspan="${COLUMNS.length}">${detailHtml(e, preview)}</td></tr>` : ""}`;
     }).join("");
-    list.innerHTML = `<p class="table-hint mono">Row = detail · heading = sort · “—”/unknown = not reported, never zero ·
-      real icons (“?” = none) + short address tell look-alikes apart · numbers at verdict time, age from launch</p>
-      <div class="table-scroll radar-scroll" tabindex="0"
+    list.innerHTML = `<div class="table-scroll radar-scroll" tabindex="0"
         aria-label="Radar table. Click a column heading to sort; click a row for gate detail.">
-      <table class="radar-table"><colgroup>${[266,102,104,84,96,96,124,64,142,88].map((w) => `<col style="width:${w}px">`).join("")}</colgroup><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
+      <table class="radar-table"><colgroup>${[30,7,11,9,11,11,21].map((w) => `<col style="width:${w}%">`).join("")}</colgroup><thead><tr>${head}</tr></thead><tbody>${body}</tbody></table></div>
 `;
     list.querySelectorAll("[data-sort]").forEach((b) => b.addEventListener("click", () => {
       const col = COLUMNS.find((x) => x.key === b.dataset.sort);
@@ -798,6 +784,7 @@ function renderFeed(animateNew) {
       renderFeed(false);
     };
     list.querySelectorAll(".radar-row").forEach((tr) => tr.addEventListener("click", (ev) => {
+      selectedPool = tr.dataset.pool;
       if (ev.target.closest("a, [data-star]")) return;
       toggle(tr.dataset.pool);
     }));
@@ -849,23 +836,86 @@ function renderFeed(animateNew) {
   if (typeof renderGatePreview === "function") renderGatePreview();
 }
 
-function renderBlips(rows) {
-  const box = $("radarBlips");
-  box.innerHTML = rows.slice(0, 24).map((e) => {
-    // Stable placement from the token address hash — same token, same blip.
-    let h = 0;
-    for (const c of e.tokenAddress) h = (h * 31 + c.charCodeAt(0)) >>> 0;
-    const angle = (h % 360) * Math.PI / 180;
-    const radius = 14 + (h >> 9) % 32; // percent of scope radius
-    const x = 50 + radius * Math.cos(angle);
-    const y = 50 + radius * Math.sin(angle);
-    return `<span class="blip blip-${e.verdict.toLowerCase()}"
-      style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"
-      title="${esc(e.symbol)} — ${e.verdict}, liquidity ${usd(e.metrics.liquidityUsd)}"></span>`;
-  }).join("");
-  if (hasGsap && !reducedMotion) {
-    gsap.from(box.children, { scale: 0, opacity: 0, duration: 0.25, ease: "expo.out", stagger: 0.03 });
+function selectToken(pool, scrollRow = false) {
+  selectedPool = pool;
+  document.querySelectorAll(".radar-row").forEach((tr) =>
+    tr.classList.toggle("is-selected", tr.dataset.pool === pool));
+  document.querySelectorAll(".blip").forEach((b) =>
+    b.classList.toggle("is-selected", b.dataset.blip === pool));
+  renderSelectedCard();
+  if (scrollRow) {
+    const tr = document.querySelector(`.radar-row[data-pool="${CSS.escape(pool)}"]`);
+    if (tr) tr.scrollIntoView({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
   }
+}
+function renderSelectedCard() {
+  const el = $("selectedCard");
+  if (!el) return;
+  const e = blipRows.find((x) => x.poolAddress === selectedPool) || blipRows[0];
+  if (!e) { el.innerHTML = ""; return; }
+  selectedPool = e.poolAddress;
+  const m = e.metrics, c = confidenceObj(e), change = m.priceChangeH1Pct;
+  const cell = (k, v) => `<span class="sel-cell"><small>${k}</small><strong class="mono">${v}</strong></span>`;
+  el.innerHTML = `
+    <div class="sel-head">${tokenIconHtml(e)}
+      <span class="token-text"><span class="token-line"><span class="token-symbol">${esc(e.symbol)}</span></span>
+      <span class="cell-sub">${esc(e.name)} · ${esc(e.dex)}</span></span>
+      <span class="stamp stamp-${e.verdict.toLowerCase()}">${e.verdict}</span></div>
+    <p class="sel-risk">${esc(e.riskLabel || "risk label not recorded")}</p>
+    <div class="sel-grid">
+      ${cell("Liquidity", compactUsd(m.liquidityUsd))}${cell("FDV", compactUsd(m.fdvUsd))}
+      ${cell("Volume 1h", compactUsd(m.volumeH1Usd))}
+      ${cell("Price 1h", `<span class="${change > 0 ? "change-up" : change < 0 ? "change-down" : ""}">${isNum(change) ? pct(change) : "—"}</span>`)}
+      ${cell("Traders 1h", dash(m.uniqueTradersH1))}${cell("Holders", dash(m.holderCount))}
+      ${cell("Buys / sells 1h", dash(m.buysH1) + " / " + dash(m.sellsH1))}
+      ${cell("Gates known", c.known + "/" + c.active)}
+    </div>
+    ${e.secondLook ? `<p class="cell-sub">Mature second look: ${esc(e.secondLook.result || "pool gone")} · evidence ${esc(c.label)}</p>` : ""}
+    <button type="button" class="btn btn-ghost btn-small sel-open" data-sel-open="${esc(e.poolAddress)}">Open gate detail</button>`;
+  el.querySelector("[data-sel-open]").addEventListener("click", () => {
+    if (currentView !== "radar") showView("radar");
+    if (!expandedPools.has(e.poolAddress)) { expandedPools.add(e.poolAddress); renderFeed(false); }
+    selectToken(e.poolAddress, true);
+  });
+}
+function blipPosition(address) {
+  let h = 0;
+  for (const c of String(address || "")) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  const angle = (h % 360) * Math.PI / 180, radius = 14 + (h >> 9) % 32;
+  return { x: 50 + radius * Math.cos(angle), y: 50 + radius * Math.sin(angle) };
+}
+function renderBlips(rows) {
+  blipRows = rows;
+  if (currentView === "funnel" && staged) { renderFunnelRail(); return; }
+  const rt = $("railTitle"), rn = $("railNote");
+  if (rt) rt.textContent = currentView === "radar" ? "Radar ledger scope" : "Radar ledger scope · not this menu's data";
+  if (rn) rn.textContent = "Historical Radar ledger tokens. Blip position is a stable address hash — distance means nothing. Colour is the recorded verdict. Click a blip or a row.";
+  const box = $("radarBlips");
+  const counts = { SAFE: 0, CAUTION: 0, AVOID: 0 };
+  rows.forEach((e) => { if (counts[e.verdict] !== undefined) counts[e.verdict]++; });
+  const rc = $("railCounts");
+  if (rc) rc.innerHTML = `<span class="dot dot-safe"></span> SAFE ${counts.SAFE}` +
+    ` <span class="dot dot-caution"></span> CAUTION ${counts.CAUTION}` +
+    ` <span class="dot dot-avoid"></span> AVOID ${counts.AVOID} <span class="rail-inview">in this view</span>`;
+  box.innerHTML = rows.map((e) => {
+    // Stable placement from the token address hash — same token, same blip.
+    // Position means nothing: not risk, not price. Colour is the verdict.
+    const { x, y } = blipPosition(e.tokenAddress);
+    return `<button type="button" class="blip blip-${e.verdict.toLowerCase()}${e.poolAddress === selectedPool ? " is-selected" : ""}"
+      data-blip="${esc(e.poolAddress)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"
+      aria-label="${esc(e.symbol)} — ${e.verdict}"
+      title="${esc(e.symbol)} — ${e.verdict}, liquidity ${usd(e.metrics.liquidityUsd)}"></button>`;
+  }).join("");
+  box.querySelectorAll(".blip").forEach((b) =>
+    b.addEventListener("click", () => selectToken(b.dataset.blip, currentView === "radar")));
+  if (!rows.some((e) => e.poolAddress === selectedPool)) selectedPool = rows[0] && rows[0].poolAddress;
+  document.querySelectorAll(".radar-row").forEach((tr) => {
+    tr.classList.toggle("is-selected", tr.dataset.pool === selectedPool);
+    tr.addEventListener("mouseenter", () => selectToken(tr.dataset.pool));
+  });
+  document.querySelectorAll(".blip").forEach((b) =>
+    b.classList.toggle("is-selected", b.dataset.blip === selectedPool));
+  renderSelectedCard();
 }
 
 const GATE_NAMES = { minLiquidityUsd: "liquidity below your line", maxTop10HolderPct: "top-10 holders",
@@ -1025,7 +1075,7 @@ function renderScoreboard() {
   const b = state && state.scoreboard;
   if (!b) {
     $("scoreCaption").textContent = "No grading run yet — press “Re-grade now”.";
-    $("scoreBody").innerHTML = `<tr><td colspan="8" class="muted">
+    $("scoreBody").innerHTML = `<tr><td colspan="6" class="muted">
       The scoreboard has not been graded yet. Nothing is shown until real verdicts
       are re-checked against live data.</td></tr>`;
     return;
@@ -1069,8 +1119,8 @@ function renderScoreboard() {
   $("scoreBody").innerHTML = b.rows.map((r) => `
     <tr>
       <td><strong>${esc(r.symbol)}</strong><br><span class="muted">${esc(r.name)}</span></td>
-      <td><span class="stamp stamp-${r.verdict.toLowerCase()}">${r.verdict}</span></td>
-      <td class="num">${esc(r.verdictTs.slice(0, 10))}<br><span class="muted">${ago(r.verdictTs)}</span></td>
+      <td><span class="stamp stamp-${r.verdict.toLowerCase()}">${r.verdict}</span>
+        <span class="score-sub mono">${esc(r.verdictTs.slice(0, 10))} · ${ago(r.verdictTs)}</span></td>
       <td class="num">${usd(r.liquidityThenUsd)} → ${usd(r.liquidityNowUsd)}
         <span class="${(r.liquidityChangePct ?? 0) < 0 ? "change-down" : "change-up"}">(${pct(r.liquidityChangePct)})</span>
         <span class="liq-bars" aria-hidden="true">
@@ -1081,8 +1131,7 @@ function renderScoreboard() {
       <td class="num ${r.priceChangePct === null ? "" : r.priceChangePct < 0 ? "change-down" : "change-up"}">${pct(r.priceChangePct)}</td>
       <td class="num">mint ${esc(r.mintAuthorityNow ?? "unknown")}<br>freeze ${esc(r.freezeAuthorityNow ?? "unknown")}
         <br><span class="muted">honeypot ${esc(r.isHoneypotNow ?? "unknown")}</span></td>
-      <td>${esc(r.outcome)}</td>
-      <td><span class="grade grade-${r.grade}">${r.grade.toUpperCase()}</span></td>
+      <td>${esc(r.outcome)}<span class="score-sub"><span class="grade grade-${r.grade}">${r.grade.toUpperCase()}</span></span></td>
     </tr>`).join("");
   $("scoreFoot").textContent =
     `Graded ${b.gradedAt} (${b.rulesVersion || "v1"}) against live pool + token data` +
@@ -1090,20 +1139,45 @@ function renderScoreboard() {
     ` · On-chain data powered by GeckoTerminal (CoinGecko API)`;
 }
 
+
+/* Scale strip (14 Dec 2026): the pile is real and its size is printed,
+   with the funnel lane and the historical ledger labelled apart. Every
+   number comes from the loaded records; nothing is hand-typed. */
+function renderScale() {
+  const el = $("scaleStrip");
+  if (!el || !state) return;
+  const c = (state.evidence && state.evidence.cards) || {};
+  const a = (staged && staged.aggregate) || {};
+  const n = (v) => isNum(v) ? Number(v).toLocaleString("en-US") : "—";
+  const stat = (v, label, cls) => `<span class="scale-stat${cls ? " " + cls : ""}"><strong class="mono">${n(v)}</strong> ${label}</span>`;
+  el.innerHTML =
+    `<span class="scale-row"><span class="scale-book">15-min funnel</span>` +
+    stat(a.pools, "pools") + stat(a.runsFinished, "runs") +
+    stat(a.checks, "checks") + stat(a.passedEarly, "early passes") + `</span>` +
+    `<span class="scale-row"><span class="scale-book">Ledger</span>` +
+    stat(c.ledgerVerdicts ?? state.verdictCount, "verdicts") +
+    stat((c.byVerdict && c.byVerdict.SAFE) || 0, "SAFE", "scale-safe") +
+    `<span class="scale-note">open gates · risk beside every call</span></span>`;
+}
+
 function renderStatus() {
   if (!state) return;
   const s = state.status;
   $("liveStatusText").textContent = s.readOnly
-    ? "Read-only demo — recorded evidence, no live server changes"
+    ? "Recorded evidence"
     : s.sweeping
     ? "Sweeping fresh Solana pools now…"
     : s.watchMode
       ? "Radar watch is on — sweeping on your schedule"
       : "Radar ready — watch mode off, sweep on demand";
+  /* Two books, named apart: this sweep belongs to the historical Radar
+     ledger; the 15-minute funnel run in the strip is the newer lane. */
+  const funnelRun = staged && staged.aggregate && staged.aggregate.runsFinished;
   $("sweepMeta").innerHTML =
-    `Last sweep <strong>${ago(s.lastSweepAt)}</strong> · ${s.readOnly ? "read-only demo, no next sweep"
-      : s.nextSweepAt ? `Next sweep <strong>${until(s.nextSweepAt)}</strong>` : "no scheduled sweep (watch mode off)"}` +
-    `<br>${state.verdictCount} verdicts in the ledger`;
+    `Ledger sweep <strong>${ago(s.lastSweepAt)}</strong> · ${state.verdictCount} verdicts` +
+    (funnelRun ? ` · Funnel run ${funnelRun}` : "") +
+    (s.readOnly ? "" : s.nextSweepAt ? ` · next <strong>${until(s.nextSweepAt)}</strong>` : " · watch mode off");
+  renderScale();
   if (s.readOnly) ["sweepBtn", "guardBtn", "saveSettingsBtn", "refreshScoreBtn", "secondLookBtn"].forEach((id) => {
     const el = $(id); el.disabled = true;
     el.title = "Read-only demo: recorded evidence only";
@@ -1320,7 +1394,7 @@ function funnelTokenHtml(t) {
      for this exact token address, otherwise the neutral "?" marker. */
   const feedEntry = state && (state.feed || []).find((e) => e.tokenAddress === t.tokenAddress);
   const icon = tokenIconHtml({ symbol: t.symbol, tokenIconUrl: feedEntry && feedEntry.tokenIconUrl });
-  return `<article class="funnel-token${open ? " is-open" : ""}">
+  return `<article class="funnel-token${open ? " is-open" : ""}${key === selectedFunnelKey ? " is-selected" : ""}" data-funnel-key="${esc(key)}">
     <div class="funnel-token-head">
       <button type="button" class="expand-btn" data-funnel-expand="${esc(key)}"
         aria-expanded="${open}" aria-label="${open ? "Hide" : "Show"} check timeline for ${esc(t.symbol || "token")}">${open ? "▾" : "▸"}</button>
@@ -1350,6 +1424,66 @@ function funnelTokenHtml(t) {
     </div>` : ""}
   </article>`;
 }
+
+function funnelKey(t) { return [t.runId, t.poolAddress || t.tokenAddress].join("|"); }
+function selectFunnelToken(key, scroll = false) {
+  selectedFunnelKey = key;
+  document.querySelectorAll(".funnel-token").forEach((el) =>
+    el.classList.toggle("is-selected", el.dataset.funnelKey === key));
+  document.querySelectorAll(".blip").forEach((b) =>
+    b.classList.toggle("is-selected", b.dataset.blip === key));
+  renderFunnelSelectedCard();
+  if (scroll) {
+    const el = document.querySelector(`.funnel-token[data-funnel-key="${CSS.escape(key)}"]`);
+    if (el) el.scrollIntoView({ block: "center", behavior: reducedMotion ? "auto" : "smooth" });
+  }
+}
+function renderFunnelSelectedCard() {
+  const el = $("selectedCard"), tokens = (staged && staged.tokens) || [];
+  if (!el || !tokens.length) return;
+  const t = tokens.find((x) => funnelKey(x) === selectedFunnelKey) || tokens[0];
+  selectedFunnelKey = funnelKey(t);
+  const checks = (Array.isArray(t.checks) ? [...t.checks] : [])
+    .sort((a, b) => String(a.checkedAt || "").localeCompare(String(b.checkedAt || "")));
+  const last = checks[checks.length - 1] || {}, m = last.metrics || {};
+  const feedEntry = state && (state.feed || []).find((e) => e.tokenAddress === t.tokenAddress);
+  const cell = (k, v) => `<span class="sel-cell"><small>${k}</small><strong class="mono">${v}</strong></span>`;
+  el.innerHTML = `
+    <div class="sel-head">${tokenIconHtml({ symbol: t.symbol, tokenIconUrl: feedEntry && feedEntry.tokenIconUrl })}
+      <span class="token-text"><span class="token-line"><span class="token-symbol">${esc(t.symbol || "unknown")}</span></span>
+      <span class="cell-sub">${esc(t.name || "")} · ${esc(t.dex || "DEX unknown")}</span></span></div>
+    <p class="sel-risk">${funnelColourRiskHtml(t)}</p>
+    <p class="sel-why">${esc(funnelLines(t.reasons).slice(0, 2).join(" · ") || "No reason recorded yet.")}</p>
+    <div class="sel-grid">
+      ${cell("Liquidity", compactUsd(m.liquidityUsd))}${cell("FDV", compactUsd(m.fdvUsd))}
+      ${cell("Volume 1h", compactUsd(m.volumeH1Usd))}${cell("Evidence", isNum(t.confidence) ? t.confidence + "/100" : "—")}
+      ${cell("Stage", esc(t.currentStage || "—"))}${cell("State", esc(t.state || "—"))}
+      ${cell("Checks", checks.length)}${cell("Token", esc(shortAddr(t.tokenAddress)))}
+    </div>`;
+}
+function renderFunnelRail() {
+  const tokens = (staged && staged.tokens) || [], box = $("radarBlips");
+  if (!box || !tokens.length) return;
+  if (!tokens.some((t) => funnelKey(t) === selectedFunnelKey)) selectedFunnelKey = funnelKey(tokens[0]);
+  const counts = { GREEN: 0, YELLOW: 0, RED: 0 };
+  const risks = tokens.map((t) => funnelColourRisk(t));
+  risks.forEach((r) => { if (r) counts[r.colour]++; });
+  $("railTitle").textContent = `15-minute funnel scope · run ${(staged.aggregate || {}).runsFinished ?? "—"}`;
+  $("railCounts").innerHTML = `<span class="dot dot-safe"></span> GREEN ${counts.GREEN}` +
+    ` <span class="dot dot-caution"></span> YELLOW ${counts.YELLOW}` +
+    ` <span class="dot dot-avoid"></span> RED ${counts.RED} <span class="rail-inview">latest run</span>`;
+  $("railNote").textContent = "The latest funnel run's real tokens. Colour and risk use the same open rule as each card; blip position is a stable address hash and distance means nothing.";
+  box.innerHTML = tokens.map((t, i) => {
+    const r = risks[i] || { colour: "YELLOW", risk: "—" }, { x, y } = blipPosition(t.tokenAddress), key = funnelKey(t);
+    return `<button type="button" class="blip blip-${r.colour.toLowerCase()}${key === selectedFunnelKey ? " is-selected" : ""}"
+      data-blip="${esc(key)}" style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%"
+      aria-label="${esc(t.symbol || "token")} — ${r.colour}, risk ${r.risk} of 100"
+      title="${esc(t.symbol || "token")} — RISK ${r.risk}/100 ${r.colour}"></button>`;
+  }).join("");
+  box.querySelectorAll(".blip").forEach((b) =>
+    b.addEventListener("click", () => selectFunnelToken(b.dataset.blip, true)));
+  renderFunnelSelectedCard();
+}
 function renderFunnel() {
   const box = $("funnelBody");
   if (!box) return;
@@ -1362,6 +1496,7 @@ function renderFunnel() {
     return;
   }
   if (!staged) return; // skeleton stays until the first answer lands
+  renderScale();
   const run = staged.latestRun || null;
   const summary = (run && run.summary) || {};
   const checked = summary.checkedByStage || {};
@@ -1435,9 +1570,10 @@ function renderFunnel() {
     : run ? `<div class="empty-state"><p><strong>This run recorded no tokens.</strong></p>
        <p>Honest emptiness: no pool was taken through the funnel, so nothing is listed.</p></div>` : "";
   box.innerHTML = `
-    ${aggregateHtml}
+    ${groupsHtml}
     <ol class="funnel-stages" aria-label="Five timed checks, first minute to minute 15">${stages}</ol>
-    ${runHtml}${groupsHtml}
+    ${runHtml}
+    ${aggregateHtml}
     <p class="feed-foot mono">${stagedStatic ? "Funnel data embedded in this static snapshot" : "Funnel data from the radar server"}
       · generated ${staged.generatedAt ? tsUtc(staged.generatedAt) : "at an unrecorded time"}
       ${Array.isArray(staged.regrades) && staged.regrades.length ? ` · ${staged.regrades.length} re-grade record(s)` : ""}
@@ -1448,6 +1584,9 @@ function renderFunnel() {
     expandedFunnel.has(k) ? expandedFunnel.delete(k) : expandedFunnel.add(k);
     renderFunnel();
   }));
+  box.querySelectorAll(".funnel-token").forEach((el) =>
+    el.addEventListener("mouseenter", () => selectFunnelToken(el.dataset.funnelKey)));
+  if (currentView === "funnel") renderFunnelRail();
 }
 async function loadStaged(force = false) {
   if (stagedStatus === "loading" || (staged && !force)) return;
@@ -1500,9 +1639,10 @@ async function loadState(animateNew) {
 
 /* Top navigation: one section at a time, hash deep links, browser back works.
    Desktop shows the section buttons; phones get a Menu dropdown pop-up. */
-const VIEWS = { radar: "Radar", funnel: "15-minute funnel", overview: "Overview", gates: "My Gates", honesty: "Honesty" };
+const VIEWS = { radar: "Radar", funnel: "15-minute funnel", overview: "Overview", gates: "My Gates", honesty: "Honesty", readfirst: "Read first" };
 function showView(name, push = true) {
   if (!VIEWS[name]) name = "radar"; // Radar is the home page
+  currentView = name;
   document.querySelectorAll("[data-view]").forEach((s) => {
     const on = s.dataset.view === name;
     s.hidden = !on;
@@ -1514,7 +1654,8 @@ function showView(name, push = true) {
     b.setAttribute("aria-selected", String(on));
   });
   $("menuCurrent").textContent = VIEWS[name];
-  if (name === "funnel") loadStaged();
+  if (name === "funnel") { loadStaged(); if (staged) renderFunnelRail(); }
+  else if (blipRows.length) renderBlips(blipRows);
   closeMenu();
   if (push && location.hash !== "#" + name) history.pushState({ view: name }, "", "#" + name);
   window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
@@ -1724,6 +1865,7 @@ setInterval(() => {
     loadStaged(true);
 }, 20000);
 
+loadStaged();
 loadState(true).catch((err) => {
   $("liveStatusText").textContent = "Could not reach the radar server: " + err.message;
   $("feedList").innerHTML = `<div class="empty-state">
