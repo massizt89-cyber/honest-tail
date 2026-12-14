@@ -190,8 +190,8 @@ checks — 0–1 min (proven hard danger only), 1–3 (is the market alive?),
 3–5 (crowd and control), 5–10 (does it endure?), 10–15 (passed, out, or
 not enough evidence) — with thresholds declared before the first live run
 and not lowered after the result. Its top label is `PASSED_EARLY`, never
-SAFE: an early candidate is risky, confidence 0–100 only measures how
-much evidence was available, and nothing here is a buy recommendation.
+SAFE: an early candidate is risky, the evidence score 0–100 only measures data known plus measured
+positive signs (see colours and risk below), and nothing here is a buy recommendation.
 Unknown data never eliminates at the start and never counts as clean;
 holder counts were missing in 63/63 checks of the run below, honeypot
 `unknown` 63/63, and top-10 stays unscored while bonding-curve semantics
@@ -220,6 +220,42 @@ green), 5 not-enough-evidence, and 1,086 re-grades (842 at 60 minutes, 244 at
 healthy and actively trading two-sided in the last hour**. That is printed,
 not loosened: the funnel is proven as a rejection and monitoring lane, not
 yet as a winner picker, and thresholds were not changed for this update.
+
+#### Colours and the risk score (Telegram cards and website, same number)
+
+Every funnel pool gets one colour, decided by the gates first — never by a
+score cutoff. Beside the colour sits an open **risk score, 0–100, higher is
+riskier**, which only measures weight inside that colour:
+
+| Colour | Rule (last check) | Risk score |
+|---|---|---|
+| GREEN | Every active gate known and passed. Not a profit promise. | 0–29 |
+| YELLOW | Everything else still alive: a failed gate, an unknown gate, or not enough evidence. The exact risk is printed; taking it is the user's call. | 30–69 |
+| RED | Proven hard danger or a dead market. Red beats green, so a dead pool never shows green. | 70–100 |
+
+The full formula: start at **15** (a brand-new token is risky by birth),
+**+8** for each failed active gate, **+4** for each unknown active gate,
+**+(100 − evidence score) × 0.15**, and **+35** for proven hard danger or a
+dead market. The result is rounded, then **fenced per colour** (green 0–29,
+yellow 30–69, red 70–100) so the number can never argue with the gates: a
+yellow with one unknown gate stays yellow however clean the rest looks, and
+a red with plenty of measured data stays red because the danger is proven.
+It is an open rule index, **not a probability of rug or profit**, and it has
+not been calibrated as one.
+
+The risk score is not the **evidence score** printed next to it. Evidence
+0–100 is up to 60 points for data actually known (authorities, developer
+share, liquidity, FDV, volume, traders, largest buyer, holders, pool
+account, honeypot, locked liquidity, socials) plus up to 40 for measured
+positive signs (both authorities off, developer under the line, two-sided
+trading, volume, traders, FDV, liquidity, recent 5-minute volume). Evidence
+ranges overlap across colours, which is exactly why colour never comes from
+it. Observed in the frozen demo evidence (run 47, frozen 14 Dec 2026,
+20:21 WIB; 878 pools): green 0 pools; yellow 118 pools, risk 30–66, median
+39, evidence 38–89; red 760 pools, risk 70–100, median 84, evidence 17–81.
+Those are observed results, not the colour rule. This 15-minute colour lane
+is separate from the historical SAFE/CAUTION/AVOID verdict book; the two
+are never mixed.
 
 ## Your gates, your settings
 
