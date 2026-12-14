@@ -1,0 +1,52 @@
+{
+  "version": 1,
+  "presetName": "our-screening-standard",
+  "frequency": {
+    "mode": "every_minutes",
+    "value": 15
+  },
+  "display": {
+    "mode": "top_n",
+    "topN": 5
+  },
+  "gates": {
+    "minLiquidityUsd": {
+      "enabled": true,
+      "threshold": 5000
+    },
+    "maxTop10HolderPct": {
+      "enabled": true,
+      "threshold": 35
+    },
+    "mintAuthorityOff": {
+      "enabled": true,
+      "threshold": 0
+    },
+    "freezeAuthorityOff": {
+      "enabled": true,
+      "threshold": 0
+    },
+    "minTokenAgeMinutes": {
+      "enabled": true,
+      "threshold": 10
+    },
+    "securityFlags": {
+      "enabled": true,
+      "threshold": 0
+    },
+    "maxDeveloperHoldingPct": {
+      "enabled": true,
+      "threshold": 5
+    },
+    "minLockedLiquidityPct": {
+      "enabled": true,
+      "threshold": 80
+    }
+  },
+  "guard": {
+    "enabled": true,
+    "liquidityDropPct": 70,
+    "priceDropPct": 70,
+    "holderSurgePct": 100
+  }
+}
