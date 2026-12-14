@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honest Tail — Your trenching style. Your gates. Your radar.</title>
+<meta name="description" content="Honest Tail is an autonomous radar for new Solana long-tail tokens: it detects fresh launches, judges them against your own screening gates, reports every verdict, and grades its own calls in public. On-chain data powered by GeckoTerminal (CoinGecko API).">
+<link rel="stylesheet" href="/styles.css">
+<link rel="icon" href="/honest-tail-radar-logo.png" type="image/png">
+</head>
+<body>
+<header class="topbar">
+  <div class="wrap topbar-inner">
+    <div class="brand">
+      <img class="brand-logo" src="/honest-tail-radar-logo.png" alt="Honest Tail Radar logo" width="44" height="44">
+      <div>
+        <p class="brand-name">Honest Tail</p>
+        <p class="brand-tag">Your trenching style. Your gates. Your radar.</p>
+      </div>
+    </div>
+    <div class="topbar-actions">
+      <p class="live-status" id="liveStatus">
+        <span class="status-dot" id="statusDot" aria-hidden="true"></span>
+        <span id="liveStatusText">Connecting to the radar…</span>
+      </p>
+      <a class="btn btn-ghost" id="telegramBtn" href="https://t.me/honest_tail_radar_bot" target="_blank" rel="noopener"
+        title="Competition deployment: bot live, one shared gate set and two owner chats; separate settings per Telegram user are not built yet">
+        <img src="/icons/send.svg" alt="" width="16" height="16">
+        <span id="telegramBtnText">Telegram: @honest_tail_radar_bot live</span>
+      </a>
+      <button class="btn btn-primary" id="sweepBtn" type="button">
+        <img src="/icons/refresh-cw.svg" alt="" width="16" height="16">
+        <span>Sweep now</span>
+      </button>
+    </div>
+  </div>
+  <nav class="main-nav wrap" aria-label="Main menu">
+    <button class="btn menu-toggle" id="menuToggle" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="menuList">
+      <span class="menu-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+      <span>Menu</span><span class="menu-current mono" id="menuCurrent">Radar</span>
+      <span class="menu-caret" aria-hidden="true">▾</span>
+    </button>
+    <div class="menu-list" id="menuList" role="tablist" aria-label="Sections">
+      <button type="button" role="tab" data-nav="radar" aria-selected="true"><img src="/icons/radar.svg" alt="" width="17" height="17"><span>Radar</span><small>Fresh tokens, judged</small></button>
+      <button type="button" role="tab" data-nav="funnel" aria-selected="false"><img src="/icons/timer.svg" alt="" width="17" height="17"><span>15-minute funnel</span><small>Risky early lane</small></button>
+      <button type="button" role="tab" data-nav="overview" aria-selected="false"><img src="/icons/gauge.svg" alt="" width="17" height="17"><span>Overview</span><small>Proof &amp; guard alerts</small></button>
+      <button type="button" role="tab" data-nav="gates" aria-selected="false"><img src="/icons/settings-2.svg" alt="" width="17" height="17"><span>My Gates</span><small>Your screening rules</small></button>
+      <button type="button" role="tab" data-nav="honesty" aria-selected="false"><img src="/icons/scale.svg" alt="" width="17" height="17"><span>Honesty</span><small>Our calls, re-graded</small></button>
+    </div>
+  </nav>
+</header>
+
+<main class="wrap">
+  <!-- Overview: proof cards, sweep accounting, self-check (Night 3). Radar is the home view. -->
+  <section class="panel evidence-panel view" data-view="overview" hidden aria-labelledby="evidenceTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="evidenceTitle">Proof before promises</h2>
+        <p class="intro-line">Honest Tail finds brand-new Solana tokens, judges each one against <strong>your</strong> screening gates, guards the tokens it judged, and publicly grades its own calls — including the wrong ones.</p>
+        <div class="intro-actions">
+          <button class="btn btn-primary" type="button" data-goto="gates"><img src="/icons/settings-2.svg" alt="" width="16" height="16"><span>Set up my gates</span></button>
+          <button class="btn btn-ghost" type="button" data-goto="radar"><img src="/icons/radar.svg" alt="" width="16" height="16"><span>See the radar</span></button>
+        </div>
+        <p class="panel-sub" id="evidencePitch">Loading measured evidence from the radar's own ledger…</p>
+      </div>
+      <button class="btn btn-ghost" id="guardBtn" type="button">
+        <img src="/icons/shield-check.svg" alt="" width="16" height="16">
+        <span>Check guard now</span>
+      </button>
+    </div>
+    <div class="proof-grid" id="proofGrid"></div>
+    <div class="accounting" id="sweepAccounting"></div>
+    <ul class="self-check mono" id="selfCheck"></ul>
+    <div class="guard-box" id="secondLookBox">
+      <h3><img class="h-icon" src="/icons/refresh-cw.svg" alt="" width="16" height="16"> Mature second look — same gates, at least 15 minutes later</h3>
+      <div id="secondLookSummary"></div>
+      <button class="btn btn-ghost btn-small" id="secondLookBtn" type="button">Check mature tokens now</button>
+    </div>
+    <div class="guard-box judge-path">
+      <h3>Judge path — 3 minutes</h3>
+      <ol>
+        <li><button type="button" class="judge-go" data-goto="radar">Radar</button> press <strong>Fresh noise cut</strong> or <strong>Active</strong> (display only), then open any row: original verdict first, mature second look under it, actual times printed.</li>
+        <li><button type="button" class="judge-go" data-goto="gates">My Gates</button> move the liquidity line and watch the preview change on recorded verdict-time data — the ledger does not move.</li>
+        <li><button type="button" class="judge-go" data-goto="honesty">Honesty</button> read the decided and unresolved counts together, including the wrong call and the old accuracy in the history.</li>
+        <li>Back here: guard alerts with then → now numbers, sweep accounting for every scanned pool, and why 0 SAFE is printed instead of loosened.</li>
+      </ol>
+    </div>
+    <div class="guard-box">
+      <h3><img class="h-icon" src="/icons/shield-check.svg" alt="" width="16" height="16"> Guard — change alerts on judged tokens</h3>
+      <div id="guardAlerts"></div>
+    </div>
+  </section>
+
+  <!-- Home: live radar feed (opens first, owner order 11 Dec 2026) -->
+  <section class="panel feed-panel view is-active" data-view="radar" aria-labelledby="feedTitle">
+    <div class="panel-head">
+      <div>
+        <h1 id="feedTitle">Fresh Solana launches, judged by your gates</h1>
+        <p class="panel-sub">The radar detects new long-tail pools on its own, researches each
+          candidate, and stamps a verdict. One scannable row per token — age, liquidity and
+          percent locked, FDV, volume, real traders, stage, top risk. Click a row for the
+          full gate detail plus live evidence — a real price chart, the pool's latest trades
+          and top holders. Star or hide tokens in this browser, no account.
+          Unknown data is labelled unknown, never filled in.</p>
+      </div>
+      <div class="sweep-meta mono" id="sweepMeta">Last sweep — · Next sweep —</div>
+    </div>
+
+    <div class="colour-guide" role="note" aria-label="What the colours mean">
+      <p><strong>Colour is a gate result, not an order to buy.</strong> Set your gates on this website,
+      the radar scans new tokens, and the card arrives in Telegram.</p>
+      <ul>
+        <li><span class="dot dot-safe"></span><strong>GREEN</strong> — every active gate is known and passed. Green is not a promise of profit.</li>
+        <li><span class="dot dot-caution"></span><strong>YELLOW</strong> — every other pool still alive: a gate failed or is still unknown, including not enough evidence; the exact risk is named, and you may still take it if that risk fits you.</li>
+        <li><span class="dot dot-avoid"></span><strong>RED</strong> — proven hard danger or a dead market.</li>
+      </ul>
+      <p class="colour-note">Every pool in a 15-minute round gets exactly one colour. The Telegram round card prints the green/yellow/red counts, all greens and the strongest yellows (top 5 today); green never removes yellow, and the remaining yellows and reds stay on this website with their reasons. That round lane is separate from the historical radar ledger (108 verdicts, including 56 CAUTION accumulated over earlier sweeps; SAFE / CAUTION / AVOID stay exactly as recorded) — the numbers are never mixed.
+      A 15-minute early pass with unknown evidence is never SAFE or full green. Competition deployment today:
+      one shared gate set and two owner Telegram chats — separate settings per Telegram user are not built yet.</p>
+    </div>
+    <div class="feed-layout">
+      <div class="radar-top">
+        <div class="radar-box">
+          <div class="radar" id="radar" role="img"
+               aria-label="Radar scope. Each blip is a real token from the latest verdicts; colour shows its verdict.">
+            <div class="radar-rings" aria-hidden="true"></div>
+            <div class="radar-cross" aria-hidden="true"></div>
+            <div class="radar-sweep" id="radarSweep" aria-hidden="true"></div>
+            <div class="radar-blips" id="radarBlips"></div>
+            <div class="radar-core" aria-hidden="true"></div>
+          </div>
+          <div class="radar-side">
+            <ul class="radar-legend">
+              <li><span class="dot dot-safe"></span>SAFE</li>
+              <li><span class="dot dot-caution"></span>CAUTION</li>
+              <li><span class="dot dot-avoid"></span>AVOID</li>
+            </ul>
+            <p class="radar-note" id="radarNote">Blips use the historical ledger labels above, exactly as recorded. They are the tokens in the feed, placed by a
+              stable hash of their address. The sweep animation is decorative; a countdown
+              is shown only when watch mode really has a next sweep.</p>
+          </div>
+        </div>
+
+        <div class="filter-panel" aria-label="Radar filters">
+          <button class="filter-toggle" id="filterToggle" type="button"
+                  aria-expanded="false" aria-controls="filterGroups">
+            <span class="filter-toggle-name">Filters</span>
+            <span class="filter-summary mono" id="filterSummary">All detections · All stages</span>
+            <span class="menu-caret" aria-hidden="true">▾</span>
+          </button>
+          <div class="filter-groups" id="filterGroups">
+            <div class="filter-group">
+              <p class="filter-h">View</p>
+              <div class="feed-tabs" role="tablist" aria-label="Feed filter">
+                <button class="tab is-active" data-filter="all" type="button" role="tab" aria-selected="true">All detections</button>
+                <button class="tab" data-filter="passing" type="button" role="tab" aria-selected="false" title="CAUTION or SAFE — not a claim that every gate passed">Not AVOID</button>
+                <button class="tab" data-filter="strongest" type="button" role="tab" aria-selected="false">Strongest</button>
+              </div>
+              <div id="watchFilter" role="group" aria-label="Watchlist filter"></div>
+            </div>
+            <div class="filter-group">
+              <p class="filter-h">Stage</p>
+              <div class="stage-filters" id="stageFilters" role="group" aria-label="Life stage filter"></div>
+            </div>
+            <div class="filter-group">
+              <p class="filter-h">Hidden</p>
+              <div class="list-filters" id="listFilters" role="group" aria-label="Hidden tokens"></div>
+              <p class="filter-note">Star or hide a token — stored only in this browser, no account.</p>
+            </div>
+          </div>
+          <div class="trench" aria-label="Trenching view filters">
+            <div class="trench-head">
+              <p class="filter-h">Trenching view <span class="trench-display">display only — never changes a verdict</span></p>
+              <p class="trench-count mono" id="trenchCount" role="status"></p>
+            </div>
+            <div class="trench-presets" role="group" aria-label="Trenching view presets">
+              <button type="button" class="stage-pill" data-trench-preset="fresh" aria-pressed="false"
+                title="FDV at least $4,000, 1h volume at least $50, age at verdict at most 30 minutes">Fresh noise cut</button>
+              <button type="button" class="stage-pill" data-trench-preset="active" aria-pressed="false"
+                title="FDV at least $4,000, 1h volume at least $1,200, developer at most 5% when known">Active</button>
+              <button type="button" class="stage-pill is-active" data-trench-preset="none" aria-pressed="true">My gates only</button>
+              <button type="button" class="stage-pill" id="trenchToggle" aria-expanded="false" aria-controls="trenchFields">Adjust ▾</button>
+            </div>
+            <div class="trench-fields" id="trenchFields" hidden>
+              <label>Age at verdict ≤ <span><input type="number" id="tfAgeMax" min="0" step="0.1" inputmode="decimal" placeholder="any"> min</span></label>
+              <label>FDV ≥ <span>$<input type="number" id="tfFdvMin" min="0" step="500" inputmode="decimal" placeholder="any"></span></label>
+              <label>FDV ≤ <span>$<input type="number" id="tfFdvMax" min="0" step="500" inputmode="decimal" placeholder="any"></span></label>
+              <label>Volume 1h ≥ <span>$<input type="number" id="tfVolMin" min="0" step="50" inputmode="decimal" placeholder="any"></span></label>
+              <label>Liquidity ≥ <span>$<input type="number" id="tfLiqMin" min="0" step="500" inputmode="decimal" placeholder="any"></span></label>
+              <label>Developer ≤ <span><input type="number" id="tfDevMax" min="0" step="0.5" inputmode="decimal" placeholder="any"> %</span></label>
+              <label class="trench-check"><input type="checkbox" id="tfTwoSided"> Two-sided 1h only (buys and sells)</label>
+              <label class="trench-check"><input type="checkbox" id="tfHideUnknown"> Hide unknown for active view filters</label>
+              <p class="filter-note trench-note">Stage is the Stage filter above. All numbers are
+                verdict-time CoinGecko fields; FDV is FDV, not market cap. Empty = filter off.
+                Not reported is unknown, never zero — unknown rows stay visible and counted
+                unless you tick “Hide unknown”. These filters only choose rows: the ledger,
+                verdicts and honesty scoreboard do not move.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="feed-box">
+        <div class="feed-list" id="feedList" aria-live="polite">
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+          <div class="skeleton" aria-hidden="true"></div>
+        </div>
+        <p class="feed-foot mono" id="feedFoot"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Staged early lane: a separate, riskier 0–15 minute funnel. It never
+       rewrites a Radar verdict, and nothing in it is SAFE. -->
+  <section class="panel view" data-view="funnel" hidden aria-labelledby="funnelTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="funnelTitle">
+          <img class="h-icon" src="/icons/timer.svg" alt="" width="20" height="20">
+          15-minute funnel
+        </h2>
+        <p class="panel-sub">A separate early lane that follows brand-new pools through five
+          timed checks, from the first minute to minute 15, so you can see which ones are
+          still standing — and exactly why the rest fell out.</p>
+      </div>
+      <button class="btn btn-ghost" id="funnelRefreshBtn" type="button">
+        <img src="/icons/refresh-cw.svg" alt="" width="16" height="16">
+        <span>Refresh funnel</span>
+      </button>
+    </div>
+    <div class="funnel-warning" role="note">
+      <p><strong>An early candidate is risky, not safe.</strong> “Early candidate” and
+        “passed early checks” are <strong>not SAFE</strong> and <strong>not a buy
+        recommendation</strong> — a token can look fine at minute 15 and still collapse.
+        The confidence number only says how much evidence was actually available
+        (0–100); it is <strong>not</strong> a chance of profit. This lane never changes
+        the Radar verdict.</p>
+    </div>
+    <div id="funnelBody" aria-live="polite">
+      <div class="skeleton" aria-hidden="true"></div>
+    </div>
+  </section>
+
+  <!-- Section 2: user settings checklist -->
+  <section class="panel view" data-view="gates" hidden aria-labelledby="settingsTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="settingsTitle">
+          <img class="h-icon" src="/icons/settings-2.svg" alt="" width="20" height="20">
+          Your trenching style
+        </h2>
+        <p class="panel-sub">Every gate is yours to switch and re-threshold. Changes preview
+          against the live feed instantly, and saving writes the same
+          <span class="mono">data/settings.json</span> the radar engine reads before every sweep.</p>
+      </div>
+      <div class="preset-box">
+        <p class="preset-label">Preset</p>
+        <p class="preset-name" id="presetName">our-screening-standard</p>
+        <button class="btn btn-ghost btn-small" id="resetPresetBtn" type="button">Reset to our screening standard</button>
+      </div>
+    </div>
+
+    <p class="gate-preview mono" id="gatePreview" role="status"></p>
+    <div class="settings-grid">
+      <div class="settings-col">
+        <h3><img class="h-icon" src="/icons/timer.svg" alt="" width="16" height="16"> Sweep frequency</h3>
+        <div class="pill-row" id="freqPills" role="group" aria-label="Sweep frequency"></div>
+        <h3><img class="h-icon" src="/icons/layers.svg" alt="" width="16" height="16"> Report size</h3>
+        <div class="pill-row" id="displayPills" role="group" aria-label="Report size"></div>
+        <h3><img class="h-icon" src="/icons/shield-check.svg" alt="" width="16" height="16"> Guard alert lines</h3>
+        <div id="guardSettings"></div>
+        <p class="settings-note" id="settingsNote">Loading the radar's real watch and Telegram state…</p>
+        <div class="save-row">
+          <button class="btn btn-primary" id="saveSettingsBtn" type="button">Save my gates</button>
+          <p class="save-status mono" id="saveStatus" role="status"></p>
+        </div>
+      </div>
+      <div class="settings-col gates-col">
+        <h3><img class="h-icon" src="/icons/shield-check.svg" alt="" width="16" height="16"> Screening checklist</h3>
+        <div id="gateList"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 3: honesty scoreboard -->
+  <section class="panel view" data-view="honesty" hidden aria-labelledby="scoreTitle">
+    <div class="panel-head">
+      <div>
+        <h2 id="scoreTitle">
+          <img class="h-icon" src="/icons/scale.svg" alt="" width="20" height="20">
+          Honesty scoreboard
+        </h2>
+        <p class="panel-sub">Every verdict is timestamped when issued and graded against what
+          actually happened. Including the wrong ones.</p>
+      </div>
+      <button class="btn btn-ghost" id="refreshScoreBtn" type="button">
+        <img src="/icons/refresh-cw.svg" alt="" width="16" height="16">
+        <span>Re-grade now</span>
+      </button>
+    </div>
+
+    <div class="score-hero">
+      <div class="score-big">
+        <p class="score-number mono" id="scoreNumber">—</p>
+        <p class="score-caption" id="scoreCaption">of decided verdicts proved correct</p>
+      </div>
+      <div class="score-breakdown" id="scoreBreakdown"></div>
+    </div>
+    <div class="accuracy-bar" aria-hidden="true">
+      <div class="accuracy-fill" id="accuracyFill"></div>
+    </div>
+    <p class="rules mono" id="scoreRules"></p>
+    <div class="table-scroll">
+      <table class="score-table" id="scoreTable">
+        <thead>
+          <tr>
+            <th>Token</th><th>Verdict</th><th>Issued</th>
+            <th>Liquidity then → now</th><th>Price since</th>
+            <th>Authorities now</th><th>Outcome</th><th>Grade</th>
+          </tr>
+        </thead>
+        <tbody id="scoreBody">
+          <tr><td colspan="8" class="muted">Loading the scoreboard…</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="feed-foot mono" id="scoreFoot"></p>
+  </section>
+</main>
+
+<footer class="wrap footer">
+  <p><strong>Honest Tail</strong> — your trenching style, your gates, your radar.
+     No wallet connection, no deposit, no claim button. It only watches, judges, and keeps score.</p>
+  <p class="attribution">On-chain data powered by
+     <a href="https://www.geckoterminal.com" target="_blank" rel="noopener"><strong>GeckoTerminal</strong></a>
+     (CoinGecko API) · <a href="https://brand.coingecko.com/resources/attribution-guide" target="_blank" rel="noopener">attribution guide</a></p>
+  <p class="mono" id="footerStatus">On-chain data powered by GeckoTerminal (CoinGecko API)</p>
+</footer>
+
+<div class="toast mono" id="toast" role="status" aria-live="polite"></div>
+
+<script src="/vendor/gsap.min.js"></script>
+<script src="/app.js"></script>
+</body>
+</html>
