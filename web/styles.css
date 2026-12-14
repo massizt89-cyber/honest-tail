@@ -1179,3 +1179,28 @@ main.wrap { padding-top: 14px; }
   .content-main .panel-head > div:first-child { flex: 1 1 0; min-width: 0; }
   .content-main .panel-head > .btn, .content-main .preset-box { flex: none; }
 }
+
+/* Compact rail (14 Dec 2026 22:35 WIB): the owner should not have to
+   scroll to the bottom to see the selected token under the radar.
+   Smaller scope, dense two-book numbers, compact selected card. */
+@media (min-width: 1081px) {
+  .app-split > .radar-rail { padding: 10px 12px; gap: 7px; }
+  .radar-rail .radar { max-width: 214px; }
+  .rail-counts { font-size: 11.5px; line-height: 1.35; }
+  .radar-rail .scale-strip { gap: 5px; padding: 7px 11px; font-size: 11px; }
+  .scale-row { gap: 1px 11px; line-height: 1.25; }
+  .scale-row .scale-book { font-size: 9.5px; }
+  .radar-rail .scale-stat strong { font-size: 15px; }
+  .selected-card { padding: 10px 12px; }
+  .selected-card .token-icon { width: 34px; height: 34px; }
+  .sel-risk { margin: 5px 0 7px; font-size: 12.5px; line-height: 1.35; }
+  .sel-why { margin-bottom: 7px; font-size: 12px; line-height: 1.4; }
+  .sel-grid { gap: 6px 8px; margin-bottom: 7px; }
+  .sel-cell small { font-size: 9px; white-space: nowrap; }
+  .sel-cell { min-width: 0; } .sel-cell strong { display: block; font-size: 12px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .selected-card .cell-sub { line-height: 1.35; }
+  .sel-open { margin-top: 2px; min-height: 30px; padding: 4px 10px; }
+  .sel-cell { line-height: 1.25; }
+  .selected-card p { margin-top: 0; margin-bottom: 6px; }
+  .selected-card .sel-risk { margin-top: 5px; }
+}

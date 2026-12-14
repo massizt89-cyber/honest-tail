@@ -863,12 +863,12 @@ function renderSelectedCard() {
       <span class="stamp stamp-${e.verdict.toLowerCase()}">${e.verdict}</span></div>
     <p class="sel-risk">${esc(e.riskLabel || "risk label not recorded")}</p>
     <div class="sel-grid">
-      ${cell("Liquidity", compactUsd(m.liquidityUsd))}${cell("FDV", compactUsd(m.fdvUsd))}
-      ${cell("Volume 1h", compactUsd(m.volumeH1Usd))}
+      ${cell("Liq", compactUsd(m.liquidityUsd))}${cell("FDV", compactUsd(m.fdvUsd))}
+      ${cell("Vol 1h", compactUsd(m.volumeH1Usd))}
       ${cell("Price 1h", `<span class="${change > 0 ? "change-up" : change < 0 ? "change-down" : ""}">${isNum(change) ? pct(change) : "—"}</span>`)}
-      ${cell("Traders 1h", dash(m.uniqueTradersH1))}${cell("Holders", dash(m.holderCount))}
-      ${cell("Buys / sells 1h", dash(m.buysH1) + " / " + dash(m.sellsH1))}
-      ${cell("Gates known", c.known + "/" + c.active)}
+      ${cell("Traders", dash(m.uniqueTradersH1))}${cell("Holders", dash(m.holderCount))}
+      ${cell("Buys/sells", dash(m.buysH1) + " / " + dash(m.sellsH1))}
+      ${cell("Gates", c.known + "/" + c.active)}
     </div>
     ${e.secondLook ? `<p class="cell-sub">Mature second look: ${esc(e.secondLook.result || "pool gone")} · evidence ${esc(c.label)}</p>` : ""}
     <button type="button" class="btn btn-ghost btn-small sel-open" data-sel-open="${esc(e.poolAddress)}">Open gate detail</button>`;
@@ -1455,8 +1455,8 @@ function renderFunnelSelectedCard() {
     <p class="sel-risk">${funnelColourRiskHtml(t)}</p>
     <p class="sel-why">${esc(funnelLines(t.reasons).slice(0, 2).join(" · ") || "No reason recorded yet.")}</p>
     <div class="sel-grid">
-      ${cell("Liquidity", compactUsd(m.liquidityUsd))}${cell("FDV", compactUsd(m.fdvUsd))}
-      ${cell("Volume 1h", compactUsd(m.volumeH1Usd))}${cell("Evidence", isNum(t.confidence) ? t.confidence + "/100" : "—")}
+      ${cell("Liq", compactUsd(m.liquidityUsd))}${cell("FDV", compactUsd(m.fdvUsd))}
+      ${cell("Vol 1h", compactUsd(m.volumeH1Usd))}${cell("Evidence", isNum(t.confidence) ? t.confidence + "/100" : "—")}
       ${cell("Stage", esc(t.currentStage || "—"))}${cell("State", esc(t.state || "—"))}
       ${cell("Checks", checks.length)}${cell("Token", esc(shortAddr(t.tokenAddress)))}
     </div>`;
