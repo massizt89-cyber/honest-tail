@@ -1,0 +1,266 @@
+{
+  "version": 1,
+  "note": "Display metadata only (real CoinGecko token icons, attributes.image.small). The verdict ledger is never rewritten for icons and no gate reads this file. imageUrl null = CoinGecko reported no icon. Data by CoinGecko API.",
+  "icons": {
+    "DjqsL4pD5us4hwA4UesvyjCoNTQ1t9haFHKfuzSfpump": {
+      "imageUrl": "https://assets.geckoterminal.com/8cvjdig3mfsmh6ys1monq4qwy8qi",
+      "fetchedAt": "2026-12-11T06:01:58.973Z",
+      "file": "DjqsL4pD5us4hwA4UesvyjCoNTQ1t9haFHKfuzSfpump.webp"
+    },
+    "7tnjbLcbNxbkU7HyjrhgsNu1FJzUBDdbPYpw3evcpump": {
+      "imageUrl": "https://assets.geckoterminal.com/rfubwjx4foa6a1tjnxtl7l6cznma",
+      "fetchedAt": "2026-12-11T06:01:59.493Z",
+      "file": "7tnjbLcbNxbkU7HyjrhgsNu1FJzUBDdbPYpw3evcpump.jpg"
+    },
+    "36nfsqna5jmQDKVLJoUkuo6S4oDGNbpbzdmfmZ9Epump": {
+      "imageUrl": "https://assets.geckoterminal.com/whln6h5i2ywa5b3nvosj2q4qupgt",
+      "fetchedAt": "2026-12-11T06:01:59.930Z",
+      "file": "36nfsqna5jmQDKVLJoUkuo6S4oDGNbpbzdmfmZ9Epump.jpg"
+    },
+    "CUpVsUz8eFTbc34W1noN7pV7XtpGAGMn6xYNCkMnpump": {
+      "imageUrl": "https://assets.geckoterminal.com/w958qzvzdwf1pku4jw22me5p86it",
+      "fetchedAt": "2026-12-11T06:02:00.174Z",
+      "file": "CUpVsUz8eFTbc34W1noN7pV7XtpGAGMn6xYNCkMnpump.jpg"
+    },
+    "7D8CGCNgtwaJywg7Ka3tfgPNrEUSz1tKYHbaYY46pump": {
+      "imageUrl": "https://assets.geckoterminal.com/w3qyyh2h0qh1mdrw4cjiwczcqovy",
+      "fetchedAt": "2026-12-11T06:02:00.593Z",
+      "file": "7D8CGCNgtwaJywg7Ka3tfgPNrEUSz1tKYHbaYY46pump.jpg"
+    },
+    "H2VUQNF4pfmpQjqutz5ryUSvcL8h81ewFvL2RpJDpump": {
+      "imageUrl": "https://assets.geckoterminal.com/70zebmcrl7mcsyc1rexj50i1c7c4",
+      "fetchedAt": "2026-12-11T06:02:00.837Z",
+      "file": "H2VUQNF4pfmpQjqutz5ryUSvcL8h81ewFvL2RpJDpump.png"
+    },
+    "8qZCcCpbLUYWm9DcpvhqbhiGQH7Jx8GNmL1AJ7cDpump": {
+      "imageUrl": "https://assets.geckoterminal.com/61m3z7qjjgmrz5433zf1bn8p0umv",
+      "fetchedAt": "2026-12-11T06:02:01.224Z",
+      "file": "8qZCcCpbLUYWm9DcpvhqbhiGQH7Jx8GNmL1AJ7cDpump.jpg"
+    },
+    "GFWtWA1UbiBxBtVdJMz7EpgoP7Mg4vv4kvPxKSNZpump": {
+      "imageUrl": "https://assets.geckoterminal.com/ss93ikwb73h4cfy6budb4fognbwt",
+      "fetchedAt": "2026-12-11T06:02:01.516Z",
+      "file": "GFWtWA1UbiBxBtVdJMz7EpgoP7Mg4vv4kvPxKSNZpump.jpg"
+    },
+    "2tt7KkK69cw9Ji21HKDiTUHkkiHpFc3hmY3GF6pYpump": {
+      "imageUrl": "https://assets.geckoterminal.com/eqqwjmqh9e9t0fyf240ucng0srfs",
+      "fetchedAt": "2026-12-11T06:02:01.938Z",
+      "file": "2tt7KkK69cw9Ji21HKDiTUHkkiHpFc3hmY3GF6pYpump.jpg"
+    },
+    "9ntzcdjDPruRr1i1C3jZpFLNGET2XUk3TMuvZBMnpump": {
+      "imageUrl": "https://assets.geckoterminal.com/9xu4irkvcuvsyfdpmtz2bxiejwwy",
+      "fetchedAt": "2026-12-11T06:02:02.188Z",
+      "file": "9ntzcdjDPruRr1i1C3jZpFLNGET2XUk3TMuvZBMnpump.jpg"
+    },
+    "EKheS6c8VGF9zToTEPTNnQGiMg91iTvznMVv1dobpsH8": {
+      "imageUrl": "https://assets.geckoterminal.com/mq7vinyvmhfl9suvfug4n44oxsjy",
+      "fetchedAt": "2026-12-11T06:02:02.589Z",
+      "file": "EKheS6c8VGF9zToTEPTNnQGiMg91iTvznMVv1dobpsH8.jpg"
+    },
+    "rqgDwbp1yoipKSekUqxYupe7XFLTZkRwRUXwJoSpump": {
+      "imageUrl": "https://assets.geckoterminal.com/syscg9uvo4axugwoiwh1g7vxh27f",
+      "fetchedAt": "2026-12-11T06:02:02.960Z",
+      "file": "rqgDwbp1yoipKSekUqxYupe7XFLTZkRwRUXwJoSpump.png"
+    },
+    "EyhEvGr68yK5qxMLce9916DUdoaUcEin1BLKXm63pump": {
+      "imageUrl": "https://assets.geckoterminal.com/oc52vuyy4hciox9eb9m9rcnfcne5",
+      "fetchedAt": "2026-12-11T06:02:03.340Z",
+      "file": "EyhEvGr68yK5qxMLce9916DUdoaUcEin1BLKXm63pump.png"
+    },
+    "3pShdthT6b5SkTwd6MX3cnAYid9fiYRAob2CVY6cpump": {
+      "imageUrl": "https://assets.geckoterminal.com/5ydfh6or6em1y4ikphwmo9smz01f",
+      "fetchedAt": "2026-12-11T06:02:03.747Z",
+      "file": "3pShdthT6b5SkTwd6MX3cnAYid9fiYRAob2CVY6cpump.png"
+    },
+    "H2vTnZnj2iZza3vhCuDHjNwApiUJbxmDdQTkQiDfpump": {
+      "imageUrl": "https://assets.geckoterminal.com/weiywk2yj55dpq7e0jmbnfuhiezp",
+      "fetchedAt": "2026-12-11T06:02:04.315Z",
+      "file": "H2vTnZnj2iZza3vhCuDHjNwApiUJbxmDdQTkQiDfpump.png"
+    },
+    "6c8gskBzM9rrnChAKDENDjoZr7F1rw2cPEQna2DEpump": {
+      "imageUrl": "https://assets.geckoterminal.com/wnahvoqtvcba3end101l49obvgtw",
+      "fetchedAt": "2026-12-11T06:02:04.626Z",
+      "file": "6c8gskBzM9rrnChAKDENDjoZr7F1rw2cPEQna2DEpump.jpg"
+    },
+    "EhDNx9nJjQGZ29mbtHWrPZ4hLEAKxJHjAFTFxP2kpump": {
+      "imageUrl": "https://assets.geckoterminal.com/lkogch8h2daj84leyb2t0a3l6dhz",
+      "fetchedAt": "2026-12-11T06:02:05.065Z",
+      "file": "EhDNx9nJjQGZ29mbtHWrPZ4hLEAKxJHjAFTFxP2kpump.png"
+    },
+    "EumpFcrT8JgA64pNgw2NXGuZrzdPFHRJHHUuv6aPpump": {
+      "imageUrl": "https://assets.geckoterminal.com/pkte2jvlbulc0hk4z1sa0x50n4ob",
+      "fetchedAt": "2026-12-11T06:02:05.369Z",
+      "file": "EumpFcrT8JgA64pNgw2NXGuZrzdPFHRJHHUuv6aPpump.jpg"
+    },
+    "BojdMzGzi7pFTe6qKg6VX4sKtxZBpbDqetaYLvjxpump": {
+      "imageUrl": "https://assets.geckoterminal.com/2lazdmh6k0i8kihb5dukvk3kxvc8",
+      "fetchedAt": "2026-12-11T06:02:05.666Z",
+      "file": "BojdMzGzi7pFTe6qKg6VX4sKtxZBpbDqetaYLvjxpump.png"
+    },
+    "6hiHWizJAC4s1ud6YW2565QFTd8PVd2A659F7JRzpump": {
+      "imageUrl": "https://assets.geckoterminal.com/fvh14gzxsfxr8qo9itooniz0mgow",
+      "fetchedAt": "2026-12-11T06:02:06.099Z",
+      "file": "6hiHWizJAC4s1ud6YW2565QFTd8PVd2A659F7JRzpump.jpg"
+    },
+    "9WLZApw8Ly3ZJtFwHSR1aqn3gPDMoNUUG7kbMxVwpump": {
+      "imageUrl": "https://assets.geckoterminal.com/8fe63iygi4ki737uszyyvq4mhm4s",
+      "fetchedAt": "2026-12-11T06:02:06.392Z",
+      "file": "9WLZApw8Ly3ZJtFwHSR1aqn3gPDMoNUUG7kbMxVwpump.png"
+    },
+    "D18F3wyXN39qHKYjtNf3bQoWcWHMUVV1ib8TYPxSqwVM": {
+      "imageUrl": "https://assets.geckoterminal.com/hi4awt9ne1z7o2qym8tjdgovta7w",
+      "fetchedAt": "2026-12-11T06:02:06.772Z",
+      "file": "D18F3wyXN39qHKYjtNf3bQoWcWHMUVV1ib8TYPxSqwVM.png"
+    },
+    "BodcT3G2pngxfFqxCWTr4CVXsL4EoUFgDiq2F1TR1b8N": {
+      "imageUrl": "https://assets.geckoterminal.com/jdnmi084js056ty6o515tyxxts79",
+      "fetchedAt": "2026-12-11T06:02:07.020Z",
+      "file": "BodcT3G2pngxfFqxCWTr4CVXsL4EoUFgDiq2F1TR1b8N.png"
+    },
+    "6AqBCoTuYiPeiabXR2W2gnmXzQ8nQkGZoVN5d8nysgeu": {
+      "imageUrl": null,
+      "fetchedAt": "2026-12-11T06:02:07.286Z",
+      "file": null
+    },
+    "CuyNB5A1kWJacaycL9c8biSt3JKSiotKCDsUPnRppump": {
+      "imageUrl": "https://assets.geckoterminal.com/urzvxpmdl10iqp7fds60jsu9owm4",
+      "fetchedAt": "2026-12-11T06:02:07.743Z",
+      "file": "CuyNB5A1kWJacaycL9c8biSt3JKSiotKCDsUPnRppump.jpg"
+    },
+    "4upz153FiN3PWN117XSJpELRUYZPe8YMZuDfrFQXpump": {
+      "imageUrl": "https://assets.geckoterminal.com/rxu4upreyo28ud6m5cf2iza1ry9e",
+      "fetchedAt": "2026-12-11T06:02:08.026Z",
+      "file": "4upz153FiN3PWN117XSJpELRUYZPe8YMZuDfrFQXpump.jpg"
+    },
+    "4YaCpMWFDo6dUf8VeC6xMhAg1MSq9sdG1u2VThTUpump": {
+      "imageUrl": "https://assets.geckoterminal.com/czl9xjgh1eemvjxp4xlux5ybfmba",
+      "fetchedAt": "2026-12-11T06:02:08.259Z",
+      "file": "4YaCpMWFDo6dUf8VeC6xMhAg1MSq9sdG1u2VThTUpump.jpg"
+    },
+    "9MoVLSYNQyFusMGrtm6AafquBUBHysZjHqaWK3EHpump": {
+      "imageUrl": "https://assets.geckoterminal.com/e4302b41lhifzwgfntwm30vsjwhd",
+      "fetchedAt": "2026-12-11T06:02:08.620Z",
+      "file": "9MoVLSYNQyFusMGrtm6AafquBUBHysZjHqaWK3EHpump.jpg"
+    },
+    "ESqQ74GUBUB9AGRsSjukaVJ3duWtsuooK4CYiNwapump": {
+      "imageUrl": "https://assets.geckoterminal.com/dobtnbw209r9yrhh13wrxr7rwp89",
+      "fetchedAt": "2026-12-11T06:02:08.941Z",
+      "file": "ESqQ74GUBUB9AGRsSjukaVJ3duWtsuooK4CYiNwapump.png"
+    },
+    "HrevXNrrvnozXkKSy8T4czfnKb5CAPVxdZcfDT283fgj": {
+      "imageUrl": "https://assets.geckoterminal.com/pf3xkn37bd4rdifm9kbtzwlwjokp",
+      "fetchedAt": "2026-12-11T06:02:09.235Z",
+      "file": "HrevXNrrvnozXkKSy8T4czfnKb5CAPVxdZcfDT283fgj.jpg"
+    },
+    "74ajJ5tgGFrEBTCSi45mzAVvhXw3QFmBt6WiJoDTETCH": {
+      "imageUrl": "https://assets.geckoterminal.com/6heu4x1h50orexkljh6ozz8u7xu9",
+      "fetchedAt": "2026-12-11T06:02:09.613Z",
+      "file": "74ajJ5tgGFrEBTCSi45mzAVvhXw3QFmBt6WiJoDTETCH.png"
+    },
+    "3cKxbnmcgywdEBasxkBiEUZzwueVbGbhstd8TobUpump": {
+      "imageUrl": "https://assets.geckoterminal.com/isq0cqdaul7mes01cggva3bqdkha",
+      "fetchedAt": "2026-12-11T06:02:09.849Z",
+      "file": "3cKxbnmcgywdEBasxkBiEUZzwueVbGbhstd8TobUpump.png"
+    },
+    "HafGhHBeddtmidmgikwnyxbWPHccSLfGA76P2ZoYETCH": {
+      "imageUrl": "https://assets.geckoterminal.com/m86eztg9936amhnmstg732zkdze3",
+      "fetchedAt": "2026-12-11T06:02:10.233Z",
+      "file": "HafGhHBeddtmidmgikwnyxbWPHccSLfGA76P2ZoYETCH.png"
+    },
+    "68p961FycA2ripjazQPUuQyrse2PWAvstHgq9uQvpump": {
+      "imageUrl": "https://assets.geckoterminal.com/uk2gattalbbaq6148spbckxx7a1k",
+      "fetchedAt": "2026-12-11T06:02:10.501Z",
+      "file": "68p961FycA2ripjazQPUuQyrse2PWAvstHgq9uQvpump.png"
+    },
+    "DCFC24UoYgvTPRkNb1u6wpUkme7LSWouK5aXcpH2R9Mi": {
+      "imageUrl": "https://assets.geckoterminal.com/s5984xnk48vlieic851mzkhkphev",
+      "fetchedAt": "2026-12-11T06:02:10.883Z",
+      "file": "DCFC24UoYgvTPRkNb1u6wpUkme7LSWouK5aXcpH2R9Mi.png"
+    },
+    "6UxAeZS8KFbXzwzzWYgGnHXpL4VMKjkuvsQSeQjcBAGS": {
+      "imageUrl": "https://assets.geckoterminal.com/ook3o3r1vnc9y332h3n0336iltu7",
+      "fetchedAt": "2026-12-11T06:02:11.262Z",
+      "file": "6UxAeZS8KFbXzwzzWYgGnHXpL4VMKjkuvsQSeQjcBAGS.png"
+    },
+    "E5FpKWYdWWDyq3vzUKLFherFYTMLorhdZJdYd4XpwVhG": {
+      "imageUrl": null,
+      "fetchedAt": "2026-12-11T06:02:11.551Z",
+      "file": null
+    },
+    "2U5erFfgSvwuqi6X37qXpiko9WV5Rhycz9NBWTHepump": {
+      "imageUrl": "https://assets.geckoterminal.com/wg15j1n3a4a6sjtv8s2gmulcclic",
+      "fetchedAt": "2026-12-11T06:02:11.923Z",
+      "file": "2U5erFfgSvwuqi6X37qXpiko9WV5Rhycz9NBWTHepump.jpg"
+    },
+    "H42bTLu9tRiSMeYo5FoW2RDdJdFDsHRzRF3mGnJYpump": {
+      "imageUrl": "https://assets.geckoterminal.com/ryt9dfxt0rgtm5u5u7jc9qdo2z4u",
+      "fetchedAt": "2026-12-11T06:02:12.214Z",
+      "file": "H42bTLu9tRiSMeYo5FoW2RDdJdFDsHRzRF3mGnJYpump.jpg"
+    },
+    "CZZ9vBPBsPgEEh7bXQmyo1PZ7L3v1PGDkFRFYAwrqnwt": {
+      "imageUrl": "https://assets.geckoterminal.com/152g40nqnhczkxu0egelewussi2e",
+      "fetchedAt": "2026-12-11T06:02:12.596Z",
+      "file": "CZZ9vBPBsPgEEh7bXQmyo1PZ7L3v1PGDkFRFYAwrqnwt.png"
+    },
+    "DwL5b4fHxavp8h49XE9tVxzP59SSG71iJ4Jo5zHrzALB": {
+      "imageUrl": "https://assets.geckoterminal.com/cm9vbazbxpmwzu7dstwfvzkr9wwv",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "DwL5b4fHxavp8h49XE9tVxzP59SSG71iJ4Jo5zHrzALB.png"
+    },
+    "DR7rgjuRsuU9uQTRMGaXTD18iMZjvkUiRCPrtBTX1q4A": {
+      "imageUrl": "https://assets.geckoterminal.com/qdhk51098pe4i6rdz2g26ft9u5q2",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "DR7rgjuRsuU9uQTRMGaXTD18iMZjvkUiRCPrtBTX1q4A.png"
+    },
+    "rk7F8kcTm8A1fMjvRJkCfCoxrk9WCgBYsEfYuuGpump": {
+      "imageUrl": "https://assets.geckoterminal.com/ee1abs8n1q2hbkuxbck1gbrlp394",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "rk7F8kcTm8A1fMjvRJkCfCoxrk9WCgBYsEfYuuGpump.jpg"
+    },
+    "2A8m7o4LP98hmcR5W2EjecQNmo2tNivrMmqDKXvMpump": {
+      "imageUrl": "https://assets.geckoterminal.com/uky0jkdk3qnqgbnohxml6xjcylrh",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "2A8m7o4LP98hmcR5W2EjecQNmo2tNivrMmqDKXvMpump.png"
+    },
+    "BLFqebokJ9mQcF5QCDqfz7WgqYksEXy8oCemSdV1p999": {
+      "imageUrl": "https://assets.geckoterminal.com/x7tc5zncuo4pg6uylt1jeen3uh8y",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "BLFqebokJ9mQcF5QCDqfz7WgqYksEXy8oCemSdV1p999.jpg"
+    },
+    "5sC9FUgDNi5DXHXChvS5PcZxNpiNk7SkJgdru2bEpump": {
+      "imageUrl": "https://assets.geckoterminal.com/zka47tkyzozvcssytvdj0p0h59x0",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "5sC9FUgDNi5DXHXChvS5PcZxNpiNk7SkJgdru2bEpump.jpg"
+    },
+    "nG8Fdx7aqKDMCG5N2RJ2DAMAhmdj6HMh71wWdA2pump": {
+      "imageUrl": "https://assets.geckoterminal.com/6fq312lugrt5v6fbpjo1m1yyx1lp",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "nG8Fdx7aqKDMCG5N2RJ2DAMAhmdj6HMh71wWdA2pump.jpg"
+    },
+    "APYm4VNPf4B8YVTHG5g5DzQx1qLPLtST17NDTgsEpump": {
+      "imageUrl": "https://assets.geckoterminal.com/ugq3ufmbjtf6xi52nj5zzup7c645",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "APYm4VNPf4B8YVTHG5g5DzQx1qLPLtST17NDTgsEpump.png"
+    },
+    "AXRSKZYXSTaX566hPtXNLYdReNzDYd15Eg7J7VZmA2Mg": {
+      "imageUrl": "https://assets.geckoterminal.com/pv9ds8lvwwy5aaak8ucrgkhdqn30",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "AXRSKZYXSTaX566hPtXNLYdReNzDYd15Eg7J7VZmA2Mg.png"
+    },
+    "AFhQzC64DWT1GrvyrHfkjgkCVgKMqFmjDTsmX3aHpump": {
+      "imageUrl": "https://assets.geckoterminal.com/e5uxgiltv24lu6o20oe42fm6wdrh",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "AFhQzC64DWT1GrvyrHfkjgkCVgKMqFmjDTsmX3aHpump.jpg"
+    },
+    "5CV86qsAzt8cCMYS4jPVMVRLzgHB36n23Cp4KX7Qpump": {
+      "imageUrl": "https://assets.geckoterminal.com/puwezlqp5ldufwds5dt39jfetf0d",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "5CV86qsAzt8cCMYS4jPVMVRLzgHB36n23Cp4KX7Qpump.jpg"
+    },
+    "2TeoCGA9PSZ2JtASk9kJbcusbkmtYd94mdDBbiiApump": {
+      "imageUrl": "https://assets.geckoterminal.com/7a0geb04q1joajw3kdlb9r4mrwya",
+      "fetchedAt": "2026-12-12T02:58:59.804Z",
+      "file": "2TeoCGA9PSZ2JtASk9kJbcusbkmtYd94mdDBbiiApump.jpg"
+    }
+  }
+}

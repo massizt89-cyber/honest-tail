@@ -1,0 +1,905 @@
+{
+  "lastCheckedAt": "2026-12-12T03:00:27.251Z",
+  "observations": {
+    "DtWN4azFamVJ7QVtyzrhM6cN6czUcQDodHm8GFD5uadV": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.000003435884928,
+      "priceUsd": 0.00001307239069,
+      "holderCount": 3,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "FWZiaRY4MNweDMcdqcbjJ31YEpbfQ2JC9pu44B34DdGJ": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1202.4719,
+      "priceUsd": 0.0000011456945815404697,
+      "holderCount": 30,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "GoQTDeDCtS8HSw24hDtkik8gBeYyr6A7Y3aziPzbjGZA": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.0559,
+      "priceUsd": 1.808719815e-8,
+      "holderCount": 7,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "FtbSFbuoSqNaU12UWLBGYhM2CjEYWrNxsXtbcS7jCj45": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2507.616,
+      "priceUsd": 0.000003261323255,
+      "holderCount": 1,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "Ds23r7G71ioayJdKPWynjbGtykSTKqmGv8hHZceHyzfA": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 3219.9669,
+      "priceUsd": 0.000004407613138,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "9uNd2zHkg4n2Qe3EabwRk3EDC84FoYrwPJ1wh8ZmYX9Y": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1380.6477,
+      "priceUsd": 0.000001689066932,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "Ca5fJyE4N4d2vFsDhriAYqbbAeoZg8C7L25nvNpwjNqm": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2598.5751,
+      "priceUsd": 0.000003181014818,
+      "holderCount": 1,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "a2y43yZbHaBYYJqLGFJBjMuMWLPjuedWWLvrUFEh8Qa": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1399.8644,
+      "priceUsd": 0.000001725210372,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "BwrhyjcLgApRtLjGR8fgM3uaHPf8WdfUR6RJAkLBjfh2": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1382.4924,
+      "priceUsd": 0.000001694388066,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "EMMNjYGRmhRekaznv4gGeGkiwL4TPRhQ96uPG4VnhBVq": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1377.5423,
+      "priceUsd": 0.000001685172719,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "Ba3ipSBd78aebVc2rvLcTGVvW7VVc5PzkkunhzXHTMs9": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0,
+      "priceUsd": 0.00002924589129,
+      "holderCount": 9,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "ePEVpVfNaFKL3iGC4ZzjrUbhwPnMZFtx7bV7ExP5Sa3": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1405.4728,
+      "priceUsd": 0.000001722233218,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "8NC78m9okhkdVbxux2uXjwdWaFkmBfCXfUpNea3E654m": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.0062,
+      "priceUsd": 5.329231779e-8,
+      "holderCount": 6,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "CxNEgWKYbpza8WFBiRU7eFDkGdwaj7wzN1WvVgAq1Rw6": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1322.151,
+      "priceUsd": 0.0000016503102826946544,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "9D52E5EETGDZXz3d9JZAmzWqoqARuSqW9Lody85yLDtJ": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1389.9082,
+      "priceUsd": 0.000001701669499,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "DTWYEqSJsfgKY5wkKjbnPFvjvH1VvV5FbJFkNBofQ3FR": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2205.8547,
+      "priceUsd": 0.000003096289082,
+      "holderCount": 1,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "CQJngrZwQu2kyz7pDbGVKNCNRKjv82SrLuRcp9fncY7s": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2160.2161,
+      "priceUsd": 0.000003058501021,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "4mWD53eWgCo9YJMyV4JnL9EAKhBWMiTutuYLdpGFmQuk": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 72.8294,
+      "priceUsd": 9.911627204e-8,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "CGty9CVeVVXjtsf7KvTtqu7BJtM7xG4KcCHPWPV3v5VC": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 3102.4079,
+      "priceUsd": 0.000004263827985,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "7gkrTX9Svpkhk9yz9NfmwXeJTV3a3YSuQwmCAHwHXrP3": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.00124,
+      "priceUsd": 0.0001431603993,
+      "holderCount": 11,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "AwCoMSXrq96RcWaVRwajt1ZBiNBTMGQMivuzcESnVECH": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1528.4124,
+      "priceUsd": 0.000002101503722,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "CkiaYgsv2VHiaJ7u22oinaiy7p5LsarUxirNn385cFGZ": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1265.1023,
+      "priceUsd": 0.000001746861672,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "AP5a68WF9MYdfv3yn1cdX2KT5Pmw9HquQjHyu47122ZE": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1277.1105,
+      "priceUsd": 0.000001581572706,
+      "holderCount": 2,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "9HQ46M9htp6W2g3fKTBk18nrhk5He2sLDxfQTMt9HyXq": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1266.1349,
+      "priceUsd": 0.00000173295209,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "2tZxeMA1jSFD5DigyhdQLr1SaxKyKzSMc9aHxSjHGtPJ": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1371.1268,
+      "priceUsd": 0.000001728700096,
+      "holderCount": 3,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "FEr1cZbo43BfsurcqGKJLPWYdaA5jXv5RVjffBAvBTDb": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1434.3934,
+      "priceUsd": 0.000001598574913,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "DMxvrLCXMWaqaJjrHvw7VRoWjv7FG9qxt5tQgThnJSd9": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1034.9391,
+      "priceUsd": 0.0000010002710034379208,
+      "holderCount": 7,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "6cQCipzjWtfmzhUhPgz1yQxR4p8jaNXdTCbB9iBqskeB": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.211,
+      "priceUsd": 2.714530585e-10,
+      "holderCount": 10,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "FH1dh5XS435wgZXnpvjiR39TWr5pocL38rtVAQbjo3UP": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1281.1754,
+      "priceUsd": 0.000001224267086220969,
+      "holderCount": 32,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "ETsTCr5aJxbuyh2pAQ3tf9VTk8CP4LNbprTQSXRvctqi": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1276.1609,
+      "priceUsd": 0.000001678745316,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "A2WjAYaqTFT3dJcYyxYseMNpaJR7LZdXgdNs2bAfohtU": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1675.819,
+      "priceUsd": 0.000003161100156,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "EyJGhKmmrPPH6bPA1u9Utdc9kibxcyi62cVJitNj6vQP": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1248.1699,
+      "priceUsd": 0.000001719616917,
+      "holderCount": 2,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "G1CZZJt243pM4x5LCLgn5j26zF4p6A8RspdnFyFPRb8u": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1364.5258,
+      "priceUsd": 0.000001865878656,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "Gc4TbtSABdf41Xq7ghs2TnDnGb5cm37p84uNFD4DnGxa": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1394.0703,
+      "priceUsd": 0.000001777140774,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "NNrgW6YortbyVMnRnw7yGawvrMFw5yUg5vK5oxbkh95": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1392.102,
+      "priceUsd": 0.000001927956609,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "4aeoq7eS5KPnDRedWCsPJyA5TpHrbZW9K49zmHD9Eytr": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1273.4398,
+      "priceUsd": 0.000001792954863,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "2BuXGhPmzJdA8YkqBxM3aXvpAL4CADT9LA9ZW5TERBWy": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1326.3002,
+      "priceUsd": 0.00000182827712,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "56AXsNu1TbVVAyEd9R5AScBpPUBMnd5qtwsuEXi6kjmH": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1269.4105,
+      "priceUsd": 0.000001739624962,
+      "holderCount": 2,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "Gio3FZdhL1YVsCMHoJysMdFzaBDpE62dwh1cxPRee5o3": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.3665,
+      "priceUsd": 3.359454513e-10,
+      "holderCount": 10,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "cq71mnm41Fe2Z7Towmsrz9o1uxAxPz3WHEpkJdEsrVv": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1265.7241,
+      "priceUsd": 0.000001737403104,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "2hdSZRUU8Lb7uRvGpwuC6QRHVas1K8dTJVVVQCxkRBth": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1276.6386,
+      "priceUsd": 0.000001656122029,
+      "holderCount": 3,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "6BArGjuLVjG2qB4HEgTKsS9fLTr4exSNfuY9FWAyH7Z2": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1277.1047,
+      "priceUsd": 0.000001579175106,
+      "holderCount": 2,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "3FNTyB57BexTvvbTAdcSTYRtorHmDn5t7jJ8Fth5DdjM": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2369.0374,
+      "priceUsd": 0.000003292816048,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "4MvQJ23Mj4ibC9NiX1S4MtoKqKJp2BwfYtGZEogFL16K": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.185064554817343,
+      "priceUsd": 0.000002041297802,
+      "holderCount": 13,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "GmRGPkzNWWBtisfspWBDYBfZ3R7MQRNqNuJ5KYGteP46": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1287.2165,
+      "priceUsd": 0.000001697770697,
+      "holderCount": 3,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "EZEKU2sqGTFM4A6aKTaUVDK2hxCzWmo6HrpDEvmoBJS8": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1985.5395,
+      "priceUsd": 0.000002811043297,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "JCZFLs9dJ42omWyCtn35mSMfhBfByzwcerSN7xf9Kqr5": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1653.6549,
+      "priceUsd": 0.000002284325116,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "4FHDX12YbWqFFEZisSkkb1oYELoYQGdbqGViEKwBVN7v": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1282.5198,
+      "priceUsd": 0.000001879017698,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "84qCBpWV5odPufJFRXVre4ysbtc68716YH1bkQTHh9P8": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1351.7732,
+      "priceUsd": 0.000001854417904,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "CJyRkB2B5LrFzTLBX5BmRMkZLm4zc2eXfooxBtzkc6po": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1265.6272,
+      "priceUsd": 0.000001745965971,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "G9yWMWf5GmL9PtXyzswEJ4k5aCUufBbgYb2bwatSFkvZ": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.2482,
+      "priceUsd": 1.848695849e-10,
+      "holderCount": 10,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "AVu8QEPzW5YYm1SuqtiPbUHERUQ5myLAy2k2TLBpzePP": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1277.2716,
+      "priceUsd": 0.000001608547028,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "7WRbc1gM6NDqcAi4FJkah15EK2ER3oQ9mSnqu6GVJArt": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2447.8441,
+      "priceUsd": 0.000003061152392531867,
+      "holderCount": 2,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "4twYP3faCa2iR8zJGovRH2e3trkf848iXGk6WLCEKZxZ": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 34416.4914,
+      "priceUsd": 0.000034953049717378254,
+      "holderCount": 63,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "CsrCB46uFdc6fWQetisH9AZw8YBd3FkqY75FpQGV9NfK": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.0000561152316644183,
+      "priceUsd": 0.00003168383063,
+      "holderCount": 13,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "6gnXE99wNcDQx8XjudFBBAybGrHG6PBKULk71p9on8gu": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2415.4619,
+      "priceUsd": 0.000003086822187,
+      "holderCount": 1,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "JE1b8Y9CViSHRZFjaxMr458EDoPDxwN3dCtPjM8pPb3W": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2467.179,
+      "priceUsd": 0.000003151152918,
+      "holderCount": 1,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "ANDSUdFVAfMX7go4RBbtn7tcuacEyP4fopxjbjdrYd9F": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2517.7848,
+      "priceUsd": 0.000003216739061411219,
+      "holderCount": 1,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "GFo1XXAHW7kcWquA6w418VqkywGLGdHoyBr5NEkx2FC3": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2773.2783,
+      "priceUsd": 0.0000035438381,
+      "holderCount": 1,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "7AEjt2QhG8hSUPHSEdgpC1iEAZcX9uLnAbit3PEQj4C6": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2687.3825,
+      "priceUsd": 0.000003437195942,
+      "holderCount": 1,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "H4UybA2dfU1YzpCK3e85ehJTvJFzLozM4E7mmafp7T8a": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 42.6024,
+      "priceUsd": 5.130515958e-8,
+      "holderCount": 2,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "4X84YWPdL9vQAX83CRRDk9dK6nSdQpgQRTphMQ1xoxcn": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1121.6654,
+      "priceUsd": 0.000001451632496,
+      "holderCount": 2,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "8qHK6jAY8CrVK5jhCyNh2UCgAJ8q2bvRHg5rh1hVeKiA": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1704.3434,
+      "priceUsd": 0.000001933392039,
+      "holderCount": 2,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "B8s8p4eEbVaTKbZCMxtMomoR91nZ6rqsB9zMDhp8rzfn": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 28.7375,
+      "priceUsd": 3.806138262e-8,
+      "holderCount": 2,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "AuDfZbQxvRKyfU5QvRuo5nVEHxzjvXdTCEb3XQoLj5Sx": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.000022786469427476,
+      "priceUsd": 0.000008398857704973698,
+      "holderCount": null,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "7yXCNMx2Fj5EbKqTTAf35PepwwDQvtTdzBGWE2GVCtgh": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.0288,
+      "priceUsd": 0.00019961914479809723,
+      "holderCount": 15,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "b96v68fXtvvnH96YFsEiMKgaRogbWoKWbZdNWSJv1TT": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 23.6072,
+      "priceUsd": 2.826864941e-8,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "GGmx5sPx4Wws7Ke7CC4czGHmmDNq11fHeEb7621KRxuv": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 5.159,
+      "priceUsd": 0.000021449846251994357,
+      "holderCount": 16,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "DjqqrAwigGPcWTnsA9Sq1MSaG18QT1X4AjSkEgZ47HT8": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 112.6467,
+      "priceUsd": 1.390337431e-7,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "HWBRfzTpfamtrEiKepNhJupryxTQHz19nRt8DSPHDdMe": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2515.7062,
+      "priceUsd": 0.0000032015237283665474,
+      "holderCount": null,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "2ARCcuks562ZZgj38aWycnYM5FWXVpU5f2xLy1sGzc4m": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1290.6931,
+      "priceUsd": 0.0000015870688157938737,
+      "holderCount": 6,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "H5szeS4RBvLaeqVZHBVq1RLQgjnxzPs8mKi9bqLh7iiz": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1277.3463,
+      "priceUsd": 0.0000016090153933832147,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "CnZr71AQP4eEHpfLbTsToxktWsfTKcNdmvsTChkjMZXE": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1276.9203,
+      "priceUsd": 0.000001630516099944216,
+      "holderCount": 1,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "CJLan2gYCMLqUNuJwHGWNmwh5Xzt9uYJ17hQco9WdWKA": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1500.0891,
+      "priceUsd": 0.0000019498626535024922,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "D9NbtFvxknWLMdgMeWRvGyMWMDzkLMmeFgU3e9vM5qLR": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1524.5139,
+      "priceUsd": 0.000001929983248,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "HfKoggX5UynPL4Jkauj73qU5Y4oiSmHfrUee6DM7ZqTR": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1323.9447,
+      "priceUsd": 0.0000016646564183193535,
+      "holderCount": 4,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "BRYMedvYCpZtps3xdzrU3dWsi37eTZeqw6bZkAWvGNWU": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 668577.1701,
+      "priceUsd": 0.11036365900289075,
+      "holderCount": 2421,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "7guSvyjqMsgvbCCYisaKggyDWKFZqFrmp7y8As5tY7wy": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1127.3499,
+      "priceUsd": 0.0000011206108303098478,
+      "holderCount": 34,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "Dgdiw5jhMbMGr8vmkgcfj2QLBg5oY8HfykHbyvTzjkB4": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2298.8422,
+      "priceUsd": 0.000002926916036,
+      "holderCount": 2,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "DdDBM6PRtoz9XivNE96K8HggU4VgymbxQ6mf349WDYep": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 136.0524,
+      "priceUsd": 1.8518177598463046e-7,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "9NnNmHJANVJ5uDuVw4SPVeGhJsjaS5mqL2EWm1snVd7J": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1931.9285,
+      "priceUsd": 0.000002434334772,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "BGjKuASMTyh7BPJm1VrhvS63DMnG9ptLUG1kA6AY4VKc": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 737.9732,
+      "priceUsd": 9.573736873521858e-7,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "AyDzFEe1GL2bEtJaKKESMDvHhcsms89iQzhYFMYkFFsh": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 46.7423,
+      "priceUsd": 5.836794085e-8,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "9CpNFVgkLP5oVacNJebcuyRP8y6p1239otnvpaY9vUSt": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1277.4673,
+      "priceUsd": 0.000001610477043,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "k8VhtCEjJwFxSkCmebRkzdMkWnz1FTbNrf8zy1smMZG": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1373.445,
+      "priceUsd": 0.000001730802134,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "79ZzrcNZxzqNJZMsVuRSYDynoNMxsA5PDoHiGEqN4kPq": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 638.5695,
+      "priceUsd": 8.127975821488976e-7,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "HS153yVTZuRaDnWikEMyFL75MsZh2vaGP5UQrt4k6Lvr": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.0577,
+      "priceUsd": 1.1568583565559953e-9,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "36C6g75yyXzMPKdT43dmduWWrDmPHXEpu7qLvF5wki7L": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 0.0001364111884,
+      "priceUsd": 0.000001315002373345402,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "BoPjskv3cUnDvaXnRLChBLVSeLBkERaMDyTpvn9yZqj6": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 4.7905,
+      "priceUsd": 4.940901205e-9,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "3ETFrJiagSnypj8uD4SYkM2XPLVQWqLuAL92ZigzDWaY": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 670.5602,
+      "priceUsd": 8.618369769e-7,
+      "holderCount": 2,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "3K54t2QiUDMu8DuL8sNRQjPuaRiFYbBL2Fh88FKdzVTQ": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 4798.1194,
+      "priceUsd": 0.000014666370921784262,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "AKkKcmPNzu4tRZLKykQevPdvFbMCWi4PgSAnfauSRgio": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2143.5102,
+      "priceUsd": 0.0000027888551574553136,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "fHfXno7R2KtmZNTth1moAcTmw5CB3cscTrLEgdXzgGg": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 3188.5012,
+      "priceUsd": 0.000004009113073295088,
+      "holderCount": null,
+      "mintAuthority": null,
+      "freezeAuthority": null,
+      "isHoneypot": "unknown"
+    },
+    "4SbvsTdr82DzhGxWhs8PjBvPsUoQRArAAR99Q4nhwGkN": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2752.3856,
+      "priceUsd": 0.0000019625749855409604,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "8rY7WTpnpXKFbu16wv41aQDbHV6BEtgirYgdQBprXapb": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 2930.6388,
+      "priceUsd": 0.00002435890353908788,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "CEb1mV5TidPc3mGQhteUUuJnhzUuDtmmtkRgxsrBPmPH": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1460.5632,
+      "priceUsd": 0.0000018541568010173899,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "BxuwNP2XQC1LAfebmchFdrpYjT9CwCKxb85d5doc8kCN": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1643.0559,
+      "priceUsd": 0.0000020728326426205612,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "FNFF7Zh5zZqa7bQqm1AQFoM5u4xzejnyc8pbeJEasxzi": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1283.866,
+      "priceUsd": 0.0000016191901969952642,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "G6YUgdmF6dXspy1w1aV3RUHffMwQZNRtqbguUf34KDaC": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 1317.418,
+      "priceUsd": 0.0000016615694515220424,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    },
+    "2ADyeygtYnzG69DCRc2bPzEEyE1AGSg2t7GeCxH2Rm78": {
+      "ts": "2026-12-12T03:00:27.251Z",
+      "liquidityUsd": 71.1876,
+      "priceUsd": 1.2102815581290215e-7,
+      "holderCount": null,
+      "mintAuthority": "no",
+      "freezeAuthority": "no",
+      "isHoneypot": "unknown"
+    }
+  }
+}

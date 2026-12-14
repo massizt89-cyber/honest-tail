@@ -1,0 +1,593 @@
+{
+  "frozenAt": "2026-12-14T13:21:12.034Z",
+  "note": "Recorded CoinGecko evidence, copied byte-for-byte from data/. No API key, no bot token, no personal data. Restore for a read-only demo: copy these files back into data/ and run DEMO_READ_ONLY=1 npm run serve.",
+  "counts": {
+    "verdicts": 108,
+    "sweeps": 4,
+    "guardAlerts": 50,
+    "secondLooks": 100,
+    "stagedChecks": 2996,
+    "stagedRegrades": 1086,
+    "scoreboard": {
+      "gradedAt": "2026-12-12T03:00:25.291Z",
+      "verdictsGraded": 60,
+      "correct": 18,
+      "wrong": 1,
+      "unresolved": 41,
+      "accuracyPct": 94.7
+    }
+  },
+  "files": [
+    {
+      "path": "verdicts.jsonl",
+      "bytes": 218088,
+      "sha256": "ebcad48c293ca709dc8f4c836dc2a58ef962ee78fc8cc02f0009db31b302beb8"
+    },
+    {
+      "path": "sweeps.jsonl",
+      "bytes": 1686,
+      "sha256": "2e936390cf82c8488517171da82baacf91b98cf882cac63de8b3df5a37ed5824"
+    },
+    {
+      "path": "alerts.jsonl",
+      "bytes": 30255,
+      "sha256": "6bfde7501d3864772a61c4bf4be8ec878546988abb2611f333763e4f1a3c8bef"
+    },
+    {
+      "path": "second-looks.jsonl",
+      "bytes": 325266,
+      "sha256": "386ee4c6cc4000d4aaf876806bb493e60c887375e63d941b0525b71cedd6110e"
+    },
+    {
+      "path": "staged-runs.jsonl",
+      "bytes": 382845,
+      "sha256": "e06034b41dca9f02987c34eebd02b71cc0578662148b7b8f4c4adb97c47dc4db"
+    },
+    {
+      "path": "staged-checks.jsonl",
+      "bytes": 6195957,
+      "sha256": "c4c6f70afcda02ff1718ce929136893717f0256bf36ee82c7f880c3a4b5a5c2f"
+    },
+    {
+      "path": "staged-regrades.jsonl",
+      "bytes": 1517188,
+      "sha256": "a73698eb7d868612a69550f65805fb7fa7a96a298c0eb9fbb94dc3920c00ba1d"
+    },
+    {
+      "path": "scoreboard.json",
+      "bytes": 74267,
+      "sha256": "963f675f2f212be85595841a3a1fb43d367922324a6a4108ea9acf53f50b62c9"
+    },
+    {
+      "path": "guard-state.json",
+      "bytes": 28797,
+      "sha256": "cd82a03cbf70f1c49badcc77030ec90126077b4e3631bde68967db83c5535f63"
+    },
+    {
+      "path": "settings.json",
+      "bytes": 951,
+      "sha256": "7b5f6ad2984fbbcfe7f50d492866a2e4829609a187168e6d0b0418325760e01d"
+    },
+    {
+      "path": "token-icons.json",
+      "bytes": 13366,
+      "sha256": "2a358e550ea12e1b95b84080cca09c8e9f1b14e7eacd7fd1762baacc25a043f3"
+    },
+    {
+      "path": "token-icons/2A8m7o4LP98hmcR5W2EjecQNmo2tNivrMmqDKXvMpump.png",
+      "bytes": 6650,
+      "sha256": "3234c6362fa35c4ebc005864e7bd5da3a4eff57e2c313590fde34f641edd74dd"
+    },
+    {
+      "path": "token-icons/2TeoCGA9PSZ2JtASk9kJbcusbkmtYd94mdDBbiiApump.jpg",
+      "bytes": 2041,
+      "sha256": "a2d0b0db9fabba759a23dd7baeb43d0dc7a5cc43be7a0890931f5673ce10d858"
+    },
+    {
+      "path": "token-icons/2U5erFfgSvwuqi6X37qXpiko9WV5Rhycz9NBWTHepump.jpg",
+      "bytes": 1471,
+      "sha256": "3d07e33ddf4ee9642f63899183b560e4434170985cbc85d38cd22b1d95cba6a6"
+    },
+    {
+      "path": "token-icons/2tt7KkK69cw9Ji21HKDiTUHkkiHpFc3hmY3GF6pYpump.jpg",
+      "bytes": 1437,
+      "sha256": "9b2cb952d1f6c7258ee34d6bdadbc402737e02a1b7bf98d727b17bf09005f262"
+    },
+    {
+      "path": "token-icons/36nfsqna5jmQDKVLJoUkuo6S4oDGNbpbzdmfmZ9Epump.jpg",
+      "bytes": 1700,
+      "sha256": "61ce85f9cd413e748081845f6ac0ee0f84dbfbe2c2580e337dadd25c470a3262"
+    },
+    {
+      "path": "token-icons/3cKxbnmcgywdEBasxkBiEUZzwueVbGbhstd8TobUpump.png",
+      "bytes": 7087,
+      "sha256": "cf985b685bd75bd7ec30aa236fc647308a5cf1c537c897b9e569e350cc831169"
+    },
+    {
+      "path": "token-icons/3pShdthT6b5SkTwd6MX3cnAYid9fiYRAob2CVY6cpump.png",
+      "bytes": 7155,
+      "sha256": "9204704930c6733a8f3ae2394ec13ae8a1fa496145396347fc557569eea2c884"
+    },
+    {
+      "path": "token-icons/4YaCpMWFDo6dUf8VeC6xMhAg1MSq9sdG1u2VThTUpump.jpg",
+      "bytes": 2243,
+      "sha256": "bc71be960caccc343c720fdfbaf38b3ca87da3d0a8ee73a896adacec81d534db"
+    },
+    {
+      "path": "token-icons/4upz153FiN3PWN117XSJpELRUYZPe8YMZuDfrFQXpump.jpg",
+      "bytes": 1441,
+      "sha256": "4c0ed13361690a012e101772a65196a69150e2bff6d89e2b33d546e6f0ecf8a6"
+    },
+    {
+      "path": "token-icons/5CV86qsAzt8cCMYS4jPVMVRLzgHB36n23Cp4KX7Qpump.jpg",
+      "bytes": 1975,
+      "sha256": "bba8577125fbe58130df44cdc59e68427f3718e3c5ed2cf59c42a15858efefb2"
+    },
+    {
+      "path": "token-icons/5sC9FUgDNi5DXHXChvS5PcZxNpiNk7SkJgdru2bEpump.jpg",
+      "bytes": 1978,
+      "sha256": "50537afd760f0fe2e461fa181a3759270c3e5fbb594fc9228d5f3968352bcf24"
+    },
+    {
+      "path": "token-icons/68p961FycA2ripjazQPUuQyrse2PWAvstHgq9uQvpump.png",
+      "bytes": 7087,
+      "sha256": "cf985b685bd75bd7ec30aa236fc647308a5cf1c537c897b9e569e350cc831169"
+    },
+    {
+      "path": "token-icons/6UxAeZS8KFbXzwzzWYgGnHXpL4VMKjkuvsQSeQjcBAGS.png",
+      "bytes": 1620,
+      "sha256": "a065d0c88249e7a000ea9f7664b54c820d1aacc62a9d80a28921dab4613b5662"
+    },
+    {
+      "path": "token-icons/6c8gskBzM9rrnChAKDENDjoZr7F1rw2cPEQna2DEpump.jpg",
+      "bytes": 1611,
+      "sha256": "9eb50d41bc906ac10b5e243c22d0698806dfbd181f1c966a97cde013058bb8c6"
+    },
+    {
+      "path": "token-icons/6hiHWizJAC4s1ud6YW2565QFTd8PVd2A659F7JRzpump.jpg",
+      "bytes": 1283,
+      "sha256": "51a71593aa9e1a0549085da327272fe44e058e208e3efc0c4459190b3b42a0d9"
+    },
+    {
+      "path": "token-icons/74ajJ5tgGFrEBTCSi45mzAVvhXw3QFmBt6WiJoDTETCH.png",
+      "bytes": 7332,
+      "sha256": "34b98cd2f7b4f61a2c9b64a2472797b27171a4c90cf028ae160db443bc6eeef0"
+    },
+    {
+      "path": "token-icons/7D8CGCNgtwaJywg7Ka3tfgPNrEUSz1tKYHbaYY46pump.jpg",
+      "bytes": 1274,
+      "sha256": "f53745d932ce1ea0d81915561497563465384f3faf80f2b496e42f3cd5cc3a6a"
+    },
+    {
+      "path": "token-icons/7tnjbLcbNxbkU7HyjrhgsNu1FJzUBDdbPYpw3evcpump.jpg",
+      "bytes": 1648,
+      "sha256": "b131e96bc6e21d4b416b8904578a34ca5c29cd57b6b506f76ce5fc221957fc6c"
+    },
+    {
+      "path": "token-icons/8qZCcCpbLUYWm9DcpvhqbhiGQH7Jx8GNmL1AJ7cDpump.jpg",
+      "bytes": 1934,
+      "sha256": "0c77b8d9775e8b5772281993bf9e1998d8ff3870aad1aa41695fdfe32b3491ed"
+    },
+    {
+      "path": "token-icons/9MoVLSYNQyFusMGrtm6AafquBUBHysZjHqaWK3EHpump.jpg",
+      "bytes": 2496,
+      "sha256": "ec14f98e39c599d3c1dac06052fcb74cf4ebc9b25d88abe3efc7e5ff636c72a1"
+    },
+    {
+      "path": "token-icons/9WLZApw8Ly3ZJtFwHSR1aqn3gPDMoNUUG7kbMxVwpump.png",
+      "bytes": 5809,
+      "sha256": "9f511b4af73ee862a56aade7583cfe97825e55765fb6038fbac126b8c0d248e0"
+    },
+    {
+      "path": "token-icons/9ntzcdjDPruRr1i1C3jZpFLNGET2XUk3TMuvZBMnpump.jpg",
+      "bytes": 1233,
+      "sha256": "2904b31ab8f4e9c2c2b9c662aa0efc945af70c582bca7aceae1d3d0c997bfe29"
+    },
+    {
+      "path": "token-icons/AFhQzC64DWT1GrvyrHfkjgkCVgKMqFmjDTsmX3aHpump.jpg",
+      "bytes": 1901,
+      "sha256": "01da2b6427c98323ba180ec47d08dc7b8e73ee9f43c8a7587f26b935d511d2a2"
+    },
+    {
+      "path": "token-icons/APYm4VNPf4B8YVTHG5g5DzQx1qLPLtST17NDTgsEpump.png",
+      "bytes": 6582,
+      "sha256": "31510c4323f2a630b1441a00cd7c5a800469d0f5aae98aab55944011224cff31"
+    },
+    {
+      "path": "token-icons/AXRSKZYXSTaX566hPtXNLYdReNzDYd15Eg7J7VZmA2Mg.png",
+      "bytes": 6005,
+      "sha256": "2f27ee1e009b3bb2c3d55ec9b6bb07cb20df3a18441fb7b60fa642820e5ab40a"
+    },
+    {
+      "path": "token-icons/BLFqebokJ9mQcF5QCDqfz7WgqYksEXy8oCemSdV1p999.jpg",
+      "bytes": 1396,
+      "sha256": "d4fed55c42673d6bdbd5ee7f71f4dd65c57021ea5c7453742a7e16a7d5d8552e"
+    },
+    {
+      "path": "token-icons/BodcT3G2pngxfFqxCWTr4CVXsL4EoUFgDiq2F1TR1b8N.png",
+      "bytes": 7030,
+      "sha256": "2750e429a879a832a02021092148ec0f84b4bdf4d6f42e792e390da44d9440ac"
+    },
+    {
+      "path": "token-icons/BojdMzGzi7pFTe6qKg6VX4sKtxZBpbDqetaYLvjxpump.png",
+      "bytes": 10295,
+      "sha256": "759e84a1505df829c45bec638bf9cbe7e7773fc1860a7aad90851ba5ede367d1"
+    },
+    {
+      "path": "token-icons/CUpVsUz8eFTbc34W1noN7pV7XtpGAGMn6xYNCkMnpump.jpg",
+      "bytes": 2029,
+      "sha256": "f6d32d7acdf28aa17429ee3c3c0d4f7433a5a32dc81d0290428be526274d9a9b"
+    },
+    {
+      "path": "token-icons/CZZ9vBPBsPgEEh7bXQmyo1PZ7L3v1PGDkFRFYAwrqnwt.png",
+      "bytes": 7032,
+      "sha256": "189c64a6bed2c4a41b1b0000d4e39b48d7d908cf995b71801d1db1d14866d478"
+    },
+    {
+      "path": "token-icons/CuyNB5A1kWJacaycL9c8biSt3JKSiotKCDsUPnRppump.jpg",
+      "bytes": 2029,
+      "sha256": "f6d32d7acdf28aa17429ee3c3c0d4f7433a5a32dc81d0290428be526274d9a9b"
+    },
+    {
+      "path": "token-icons/D18F3wyXN39qHKYjtNf3bQoWcWHMUVV1ib8TYPxSqwVM.png",
+      "bytes": 5904,
+      "sha256": "bdc3cae11e70ee27f2bd2f7788e9882805ea5eb540bb9f9b381e2719c98fdd06"
+    },
+    {
+      "path": "token-icons/DCFC24UoYgvTPRkNb1u6wpUkme7LSWouK5aXcpH2R9Mi.png",
+      "bytes": 5360,
+      "sha256": "1d04b2636526c198a8c7a08db8bfb39729a271ef0a71e7866134dc0c2c1e02e2"
+    },
+    {
+      "path": "token-icons/DR7rgjuRsuU9uQTRMGaXTD18iMZjvkUiRCPrtBTX1q4A.png",
+      "bytes": 3187,
+      "sha256": "ade323a246aaa6089d8c72758a387fb614c422485002ab5be053023a4731c81f"
+    },
+    {
+      "path": "token-icons/DjqsL4pD5us4hwA4UesvyjCoNTQ1t9haFHKfuzSfpump.webp",
+      "bytes": 2232,
+      "sha256": "0146683c97b8b2a5689acc85809da739321795345d1dfd15b13efec5d9269267"
+    },
+    {
+      "path": "token-icons/DwL5b4fHxavp8h49XE9tVxzP59SSG71iJ4Jo5zHrzALB.png",
+      "bytes": 3187,
+      "sha256": "ade323a246aaa6089d8c72758a387fb614c422485002ab5be053023a4731c81f"
+    },
+    {
+      "path": "token-icons/EKheS6c8VGF9zToTEPTNnQGiMg91iTvznMVv1dobpsH8.jpg",
+      "bytes": 1387,
+      "sha256": "79e7836031cba441d5b85f48faaf985ae37483b430f4c8f512b63124b1989c0e"
+    },
+    {
+      "path": "token-icons/ESqQ74GUBUB9AGRsSjukaVJ3duWtsuooK4CYiNwapump.png",
+      "bytes": 7087,
+      "sha256": "cf985b685bd75bd7ec30aa236fc647308a5cf1c537c897b9e569e350cc831169"
+    },
+    {
+      "path": "token-icons/EhDNx9nJjQGZ29mbtHWrPZ4hLEAKxJHjAFTFxP2kpump.png",
+      "bytes": 7276,
+      "sha256": "3e53120f75d1169850f10a59360759f133267bdfe4c190dba8df8d3c1e7ad209"
+    },
+    {
+      "path": "token-icons/EumpFcrT8JgA64pNgw2NXGuZrzdPFHRJHHUuv6aPpump.jpg",
+      "bytes": 1536,
+      "sha256": "f660b7e5c9a298e8af097a7bb774baddc44641de665054d738cbdc6bffd4bfb5"
+    },
+    {
+      "path": "token-icons/EyhEvGr68yK5qxMLce9916DUdoaUcEin1BLKXm63pump.png",
+      "bytes": 6954,
+      "sha256": "578f3177a83a0092ef40cdd70b34b53becd7e17a8cad12f3a994cd220b65a10d"
+    },
+    {
+      "path": "token-icons/GFWtWA1UbiBxBtVdJMz7EpgoP7Mg4vv4kvPxKSNZpump.jpg",
+      "bytes": 2109,
+      "sha256": "a9ce1f3fc32e0ec81e15d6b8ff53d4ac7cf4be93ec1f2a652a99768f745d6a35"
+    },
+    {
+      "path": "token-icons/H2VUQNF4pfmpQjqutz5ryUSvcL8h81ewFvL2RpJDpump.png",
+      "bytes": 1608,
+      "sha256": "408c62974225c9ab521de3a58b1f32ef93ad7e5126c78454bb8f30c0b61ea896"
+    },
+    {
+      "path": "token-icons/H2vTnZnj2iZza3vhCuDHjNwApiUJbxmDdQTkQiDfpump.png",
+      "bytes": 6938,
+      "sha256": "46eb171d387c2a36abff24c1f05897690e45925bdc2838cbab35883978fcf606"
+    },
+    {
+      "path": "token-icons/H42bTLu9tRiSMeYo5FoW2RDdJdFDsHRzRF3mGnJYpump.jpg",
+      "bytes": 2184,
+      "sha256": "e167b208758d8e3e8baf1ae41380dd86e90899b7e7408f0ee1bdc853d5164ec6"
+    },
+    {
+      "path": "token-icons/HafGhHBeddtmidmgikwnyxbWPHccSLfGA76P2ZoYETCH.png",
+      "bytes": 7087,
+      "sha256": "cf985b685bd75bd7ec30aa236fc647308a5cf1c537c897b9e569e350cc831169"
+    },
+    {
+      "path": "token-icons/HrevXNrrvnozXkKSy8T4czfnKb5CAPVxdZcfDT283fgj.jpg",
+      "bytes": 2204,
+      "sha256": "5dedd87d4935cb9487d06f46306c5ad0b1e062afa778e2d612ec4ae0540abeb7"
+    },
+    {
+      "path": "token-icons/nG8Fdx7aqKDMCG5N2RJ2DAMAhmdj6HMh71wWdA2pump.jpg",
+      "bytes": 2188,
+      "sha256": "8f8e140e2a32f85ced09666cf91b99a183e20d1512e331868afadcf700ec29b3"
+    },
+    {
+      "path": "token-icons/rk7F8kcTm8A1fMjvRJkCfCoxrk9WCgBYsEfYuuGpump.jpg",
+      "bytes": 1490,
+      "sha256": "b3fc216ddd116a36157ede8c235fcfd5315d6fd4ed17c5eacccde9c4dc95e6a7"
+    },
+    {
+      "path": "token-icons/rqgDwbp1yoipKSekUqxYupe7XFLTZkRwRUXwJoSpump.png",
+      "bytes": 6514,
+      "sha256": "7067283ba305034d8c8b210a507640f0133903846c9265c20fdbef739ebf8133"
+    },
+    {
+      "path": "token-detail/2ADyeygtYnzG69DCRc2bPzEEyE1AGSg2t7GeCxH2Rm78.json",
+      "bytes": 7589,
+      "sha256": "847e9dabfdc021cad827ef682480c477fa220f78d4001a76c764974ca0bf949c"
+    },
+    {
+      "path": "token-detail/2ARCcuks562ZZgj38aWycnYM5FWXVpU5f2xLy1sGzc4m.json",
+      "bytes": 9754,
+      "sha256": "eee886d9bca39babb0d3ed015aac63adf0cd88d1b8cfaf329756259d2e6a70bd"
+    },
+    {
+      "path": "token-detail/36C6g75yyXzMPKdT43dmduWWrDmPHXEpu7qLvF5wki7L.json",
+      "bytes": 6501,
+      "sha256": "ed3742853c48b647343372a1519a664ac9d0e74bcc226beafe7608fbe0ce6f0b"
+    },
+    {
+      "path": "token-detail/3ETFrJiagSnypj8uD4SYkM2XPLVQWqLuAL92ZigzDWaY.json",
+      "bytes": 7434,
+      "sha256": "cf3379b9effb76225584fb89fedfb7758d63999cb8587b7527ae181cad4f8c76"
+    },
+    {
+      "path": "token-detail/3K54t2QiUDMu8DuL8sNRQjPuaRiFYbBL2Fh88FKdzVTQ.json",
+      "bytes": 8101,
+      "sha256": "d3efc384068d4ec15fa4c973e107243b275f627d0ac5d634753031bec78f0f27"
+    },
+    {
+      "path": "token-detail/4FHDX12YbWqFFEZisSkkb1oYELoYQGdbqGViEKwBVN7v.json",
+      "bytes": 2392,
+      "sha256": "d99ae0b3c1f2b28f352a5ae5f1518515213422f978ba5053bc2a928d03fd6ef2"
+    },
+    {
+      "path": "token-detail/4SbvsTdr82DzhGxWhs8PjBvPsUoQRArAAR99Q4nhwGkN.json",
+      "bytes": 6398,
+      "sha256": "6624f67e2f341a0d30ffdfaa9b5dce5dca835a5ac70602bede0db8a6af15dd1c"
+    },
+    {
+      "path": "token-detail/4X84YWPdL9vQAX83CRRDk9dK6nSdQpgQRTphMQ1xoxcn.json",
+      "bytes": 7902,
+      "sha256": "efe50c609bffaf12fc96a87ac3b2e3bf014c75896c87993e91876c2aff92ca21"
+    },
+    {
+      "path": "token-detail/4twYP3faCa2iR8zJGovRH2e3trkf848iXGk6WLCEKZxZ.json",
+      "bytes": 35677,
+      "sha256": "e531b355a01475f2f87fd735f8d472606b7f642a3549457008740559c5c2eb2e"
+    },
+    {
+      "path": "token-detail/6gnXE99wNcDQx8XjudFBBAybGrHG6PBKULk71p9on8gu.json",
+      "bytes": 6975,
+      "sha256": "36fa54db2a2bb940beffa974e54d8b333798aca248f686b1f9951ec87030a5a9"
+    },
+    {
+      "path": "token-detail/79ZzrcNZxzqNJZMsVuRSYDynoNMxsA5PDoHiGEqN4kPq.json",
+      "bytes": 5685,
+      "sha256": "5f70da2be3649f8a9b45038fffc75ad81e1ffa3db6ba56e8298401323d47db01"
+    },
+    {
+      "path": "token-detail/7AEjt2QhG8hSUPHSEdgpC1iEAZcX9uLnAbit3PEQj4C6.json",
+      "bytes": 1611,
+      "sha256": "441e113d32f64e4286bfaa88b8b0d27d51be48e583e4718f07d056b75aaa3a34"
+    },
+    {
+      "path": "token-detail/7WRbc1gM6NDqcAi4FJkah15EK2ER3oQ9mSnqu6GVJArt.json",
+      "bytes": 10065,
+      "sha256": "e05cb88860c9ae16a3d27d91019166fcc7db9643276d1738c03c7f86fd3e29f5"
+    },
+    {
+      "path": "token-detail/7guSvyjqMsgvbCCYisaKggyDWKFZqFrmp7y8As5tY7wy.json",
+      "bytes": 29337,
+      "sha256": "132afaea711397a6f6abc97e6edfe770d552a15220ca37b1754e4a8761242ef0"
+    },
+    {
+      "path": "token-detail/7yXCNMx2Fj5EbKqTTAf35PepwwDQvtTdzBGWE2GVCtgh.json",
+      "bytes": 12347,
+      "sha256": "323221d8f6c6575d179bf4ad4d76f02745088f5dd662db263828edc24bc82d7f"
+    },
+    {
+      "path": "token-detail/8qHK6jAY8CrVK5jhCyNh2UCgAJ8q2bvRHg5rh1hVeKiA.json",
+      "bytes": 7081,
+      "sha256": "6d27bf8db326e5d884a14a53c1c2285d1cabae34d11ada0a58db1277caae64e9"
+    },
+    {
+      "path": "token-detail/8rY7WTpnpXKFbu16wv41aQDbHV6BEtgirYgdQBprXapb.json",
+      "bytes": 7905,
+      "sha256": "ee6e7afa5e1f76d8b676cd386c452fde4428be8b2f424402deb8cd9520aa60e6"
+    },
+    {
+      "path": "token-detail/9CpNFVgkLP5oVacNJebcuyRP8y6p1239otnvpaY9vUSt.json",
+      "bytes": 6879,
+      "sha256": "61b055fadc90d867d31d44f1775432717cc8b817ece775cad27a40b18184a717"
+    },
+    {
+      "path": "token-detail/9NnNmHJANVJ5uDuVw4SPVeGhJsjaS5mqL2EWm1snVd7J.json",
+      "bytes": 3974,
+      "sha256": "3433d66ac116a2cc7131af89045bb736136d2a6c4cfdc6fdb98619b26f2398bd"
+    },
+    {
+      "path": "token-detail/AKkKcmPNzu4tRZLKykQevPdvFbMCWi4PgSAnfauSRgio.json",
+      "bytes": 5586,
+      "sha256": "38a01b8b2f5dabb61382bd4378c007f68f10bb6fb501ed61dd93e0d0846d611e"
+    },
+    {
+      "path": "token-detail/ANDSUdFVAfMX7go4RBbtn7tcuacEyP4fopxjbjdrYd9F.json",
+      "bytes": 1468,
+      "sha256": "751c22664eb87eb50f0c74282be4868bfd09aea73b79fbbf35776399c83950a5"
+    },
+    {
+      "path": "token-detail/AVu8QEPzW5YYm1SuqtiPbUHERUQ5myLAy2k2TLBpzePP.json",
+      "bytes": 2324,
+      "sha256": "46ac929d8397a9da4e00543844777c25f18a806fa2c844b2f4acc1835407ed55"
+    },
+    {
+      "path": "token-detail/AuDfZbQxvRKyfU5QvRuo5nVEHxzjvXdTCEb3XQoLj5Sx.json",
+      "bytes": 8686,
+      "sha256": "24eb71978b9081bd4b049b42e77bd7a30881d90cc98e2588e709d7c70ab55894"
+    },
+    {
+      "path": "token-detail/AyDzFEe1GL2bEtJaKKESMDvHhcsms89iQzhYFMYkFFsh.json",
+      "bytes": 7528,
+      "sha256": "bf4a0666a1583ad4812c80da804e7a9df671a8940c2444c2b249c2186dc9584f"
+    },
+    {
+      "path": "token-detail/B8s8p4eEbVaTKbZCMxtMomoR91nZ6rqsB9zMDhp8rzfn.json",
+      "bytes": 7661,
+      "sha256": "6fa4b9206e137c5fd205e18b501552d6c0ce9788c7d04c73e5401db47d4b9e38"
+    },
+    {
+      "path": "token-detail/BGjKuASMTyh7BPJm1VrhvS63DMnG9ptLUG1kA6AY4VKc.json",
+      "bytes": 7178,
+      "sha256": "4a4f42833518f6107e4d7035119f9110f7c03b2d4a4acd2084bf6b5a54bf555a"
+    },
+    {
+      "path": "token-detail/BRYMedvYCpZtps3xdzrU3dWsi37eTZeqw6bZkAWvGNWU.json",
+      "bytes": 35422,
+      "sha256": "3ad2b6fd8cd77bd2b13d4f1274ce4695ddc68626c8fcc1560f7be4bd01ac4b19"
+    },
+    {
+      "path": "token-detail/BoPjskv3cUnDvaXnRLChBLVSeLBkERaMDyTpvn9yZqj6.json",
+      "bytes": 7673,
+      "sha256": "e3684dcb553aab6d66c192a157f4eee78218f4e09c1760720349b27684c0a369"
+    },
+    {
+      "path": "token-detail/BxuwNP2XQC1LAfebmchFdrpYjT9CwCKxb85d5doc8kCN.json",
+      "bytes": 6385,
+      "sha256": "a460c799bb475cb903996ba12c89d446809e51a63634d49e48c8b14b0c41ecf1"
+    },
+    {
+      "path": "token-detail/CEb1mV5TidPc3mGQhteUUuJnhzUuDtmmtkRgxsrBPmPH.json",
+      "bytes": 7023,
+      "sha256": "004e5526afbd979a7c3e5c2f7b7ad0f5435b8b9d131dd20a0a855f4ea1e3bfcf"
+    },
+    {
+      "path": "token-detail/CJLan2gYCMLqUNuJwHGWNmwh5Xzt9uYJ17hQco9WdWKA.json",
+      "bytes": 5893,
+      "sha256": "643bf1470def80518ef4159a459290674496ad76771b0a3da5e841155b5556ab"
+    },
+    {
+      "path": "token-detail/CnZr71AQP4eEHpfLbTsToxktWsfTKcNdmvsTChkjMZXE.json",
+      "bytes": 7879,
+      "sha256": "b733a49e3a1d563e0c976d2f4d152af3f6154db7b87652b77a0f6a519dee9ecc"
+    },
+    {
+      "path": "token-detail/CsrCB46uFdc6fWQetisH9AZw8YBd3FkqY75FpQGV9NfK.json",
+      "bytes": 10205,
+      "sha256": "7d14375569c7cf3b256e6ad673f0e98b61ede943770e979575ac216e09f33448"
+    },
+    {
+      "path": "token-detail/D9NbtFvxknWLMdgMeWRvGyMWMDzkLMmeFgU3e9vM5qLR.json",
+      "bytes": 3831,
+      "sha256": "635d4b12945e04a94b2d867d45b8151f57648bbe3e6ca32b8b65b086fe1d567b"
+    },
+    {
+      "path": "token-detail/DdDBM6PRtoz9XivNE96K8HggU4VgymbxQ6mf349WDYep.json",
+      "bytes": 7664,
+      "sha256": "b9234e24aedf2d76b592e3a756408252fa5c1fc6706a95c99ec8b402fc254e51"
+    },
+    {
+      "path": "token-detail/Dgdiw5jhMbMGr8vmkgcfj2QLBg5oY8HfykHbyvTzjkB4.json",
+      "bytes": 7212,
+      "sha256": "5cf4379999cce840d72028f8658d031d87fcb39a13e13cfb4ed39deb33df9a93"
+    },
+    {
+      "path": "token-detail/DjqqrAwigGPcWTnsA9Sq1MSaG18QT1X4AjSkEgZ47HT8.json",
+      "bytes": 9288,
+      "sha256": "e46669b1d408c86649248a9691c3cede920f470b540f2231e722da23b8129844"
+    },
+    {
+      "path": "token-detail/FNFF7Zh5zZqa7bQqm1AQFoM5u4xzejnyc8pbeJEasxzi.json",
+      "bytes": 2346,
+      "sha256": "3485d469bf4330e014e637cda5af1184115476776ae4cd0000ca5b9fd6d49b1f"
+    },
+    {
+      "path": "token-detail/G6YUgdmF6dXspy1w1aV3RUHffMwQZNRtqbguUf34KDaC.json",
+      "bytes": 6386,
+      "sha256": "0205c2ef7df25935cd9ce569e8eefb2220bdb8f354a7e87ab36cd5db7e718beb"
+    },
+    {
+      "path": "token-detail/G9yWMWf5GmL9PtXyzswEJ4k5aCUufBbgYb2bwatSFkvZ.json",
+      "bytes": 5979,
+      "sha256": "387d6ae82aeb971cfbdf5ac74b1121c3046f0ed0569b55111ec0525b12c0285e"
+    },
+    {
+      "path": "token-detail/GFo1XXAHW7kcWquA6w418VqkywGLGdHoyBr5NEkx2FC3.json",
+      "bytes": 1586,
+      "sha256": "2e3456f402bfc28aebaf4bdf6d7044c6ea29f557861650d248af09931082ac1d"
+    },
+    {
+      "path": "token-detail/GGmx5sPx4Wws7Ke7CC4czGHmmDNq11fHeEb7621KRxuv.json",
+      "bytes": 23367,
+      "sha256": "1e327c6c4b7e9d21fd50a8bb4909373dc2910959f660d2f1cb09e8bc5949da0d"
+    },
+    {
+      "path": "token-detail/H4UybA2dfU1YzpCK3e85ehJTvJFzLozM4E7mmafp7T8a.json",
+      "bytes": 7427,
+      "sha256": "19982dd81e3224adcb668b51b521c9de7b23f2f9d5b9e39c121f9642dc12f1b9"
+    },
+    {
+      "path": "token-detail/H5szeS4RBvLaeqVZHBVq1RLQgjnxzPs8mKi9bqLh7iiz.json",
+      "bytes": 7436,
+      "sha256": "2adf7d671960bd98ee6f0ef3bf9ad8469eab23fc4b555c2d3508f8e7a5a50fc1"
+    },
+    {
+      "path": "token-detail/HS153yVTZuRaDnWikEMyFL75MsZh2vaGP5UQrt4k6Lvr.json",
+      "bytes": 6233,
+      "sha256": "a3e3987213e3e8a1cdcde7fa1bf28ea0f8be03683cda8f0fff874090da806ae2"
+    },
+    {
+      "path": "token-detail/HWBRfzTpfamtrEiKepNhJupryxTQHz19nRt8DSPHDdMe.json",
+      "bytes": 7259,
+      "sha256": "600f5a033e6497b83759c31ccac823bd1b8f1f77b834b4cdd6b2fddfa76866b6"
+    },
+    {
+      "path": "token-detail/HfKoggX5UynPL4Jkauj73qU5Y4oiSmHfrUee6DM7ZqTR.json",
+      "bytes": 8755,
+      "sha256": "1923d8ad5fc79b20ebdf1f85e1d33fcff69bf8a11e76b098ad7ea5266c228991"
+    },
+    {
+      "path": "token-detail/JCZFLs9dJ42omWyCtn35mSMfhBfByzwcerSN7xf9Kqr5.json",
+      "bytes": 1524,
+      "sha256": "d9b249235b2e7bdc57532fb09bf9b457da2f8b0acf52169a22fd196ef8f9a460"
+    },
+    {
+      "path": "token-detail/JE1b8Y9CViSHRZFjaxMr458EDoPDxwN3dCtPjM8pPb3W.json",
+      "bytes": 3620,
+      "sha256": "3bbb35702692ce5deb332540c77dccc2868a9979f65b5ffc3a3f995c86fd6d86"
+    },
+    {
+      "path": "token-detail/b96v68fXtvvnH96YFsEiMKgaRogbWoKWbZdNWSJv1TT.json",
+      "bytes": 7534,
+      "sha256": "ab1d441cd3c1771e3d0e9141df9aca14ff99cb443c17cbb24e40c5ba03b57fd7"
+    },
+    {
+      "path": "token-detail/fHfXno7R2KtmZNTth1moAcTmw5CB3cscTrLEgdXzgGg.json",
+      "bytes": 6616,
+      "sha256": "6aa5a323c6088520a83f80ddae549650f9c04bb981b866f46493b372f91b3e8e"
+    },
+    {
+      "path": "token-detail/k8VhtCEjJwFxSkCmebRkzdMkWnz1FTbNrf8zy1smMZG.json",
+      "bytes": 7660,
+      "sha256": "b2166ff005b464ad2482efc871fdcd5649d0cb604af5b74ee02abf29391871d7"
+    },
+    {
+      "path": "static-staged.js",
+      "bytes": 1603270,
+      "sha256": "b088c8fc4022763c0e65b7c9e7815b2423bd1c630bf70168499cf77e5ea009a5"
+    }
+  ],
+  "attribution": "On-chain data powered by GeckoTerminal (CoinGecko API)"
+}
