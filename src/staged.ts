@@ -857,7 +857,7 @@ export function buildStaged(root: string, s: RadarSettings) {
     latestRun: {
       id: latest.id, startedAt: latest.startedAt ?? latest.ts,
       finishedAt: finished?.finishedAt ?? null,
-      status: finished?.status ?? "running",
+      status: finished?.status ?? "running", gatesUsed: latest.gatesUsed ?? s.gates,
       summary: {
         entered: entered.length, checkedByStage,
         eliminated: tokens.filter((t) => t.state === "ELIMINATED").length,
