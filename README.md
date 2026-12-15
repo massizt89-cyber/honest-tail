@@ -515,4 +515,5 @@ evidence frozen 14 Dec 2026, 20:21 WIB through funnel run 47. The runner continu
 through 22 Dec 2026 19:00 WIB; rounds after the freeze are separate and do
 not change the numbers above.
 
-Next: demo video and submission — submission is the owner's decision.
+Demo video: https://youtu.be/bj1dJHD3wMU — the evidence remains frozen
+through funnel run 47.
